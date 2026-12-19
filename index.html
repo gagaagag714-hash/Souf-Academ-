@@ -37,12 +37,34 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: center;
       z-index: 0;
     }
     .info-bg {
       background-size: cover;
       background-position: center;
-      background-attachment: fixed;
+      background-repeat: no-repeat;
+      background-attachment: scroll; /* إصلاح الزووم على الهواتف */
+    }
+    @media (min-width: 1024px) {
+      .info-bg {
+        background-attachment: fixed; /* تبقى ثابتة على الحاسوب فقط */
+      }
+    }
+    /* إصلاح عرض الفيديو والصورة بالكامل على الهاتف دون قص */
+    @media (max-width: 767px) {
+      .hero-video {
+        object-fit: contain;
+        background-color: #0f172a;
+      }
+      #hero {
+        min-height: 75vh;
+        background-color: #0f172a;
+      }
+      .info-bg {
+        background-size: contain;
+        background-color: #0f172a;
+      }
     }
     .btn-pulse {
       animation: pulse-ring 2s infinite;
@@ -85,7 +107,7 @@
   </header>
 
   <!-- Hero Section with Cloudinary Auto-playing Video (No blue tint) -->
-  <section id="hero" class="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
+  <section id="hero" class="relative min-h-[75vh] md:min-h-screen flex items-center justify-center overflow-hidden pt-20 bg-slate-950">
     <video class="hero-video" autoplay loop muted playsinline>
       <source src="https://res.cloudinary.com/qkwayoid/video/upload/v1797689306/gemini_generated_video_7a7301a1.mp4" type="video/mp4" />
     </video>
@@ -101,7 +123,7 @@
         </span>
       </div>
 
-      <h1 id="heroTitle" class="fade-slide text-4xl sm:text-5xl md:text-6xl font-black leading-tight drop-shadow-lg mb-5" data-ar="ابنِ مستقبلك المهني بثقة مع Souf Academÿ" data-fr="Construisez votre avenir professionnel avec Souf Academÿ">
+      <h1 id="heroTitle" class="fade-slide text-3xl sm:text-5xl md:text-6xl font-black leading-tight drop-shadow-lg mb-5" data-ar="ابنِ مستقبلك المهني بثقة مع Souf Academÿ" data-fr="Construisez votre avenir professionnel avec Souf Academÿ">
         ابنِ مستقبلك المهني بثقة مع <span class="text-amber-400">Souf Academÿ</span>
       </h1>
 
