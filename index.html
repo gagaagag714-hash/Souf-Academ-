@@ -20,51 +20,16 @@
       color: #0f172a;
     }
     .glass {
-      background: rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.12);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.22);
     }
     .glass-dark {
-      background: rgba(15, 23, 42, 0.55);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-    }
-    .hero-video {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center;
-      z-index: 0;
-    }
-    .info-bg {
-      background-size: cover;
-      background-position: center;
-      background-repeat: no-repeat;
-      background-attachment: scroll; /* إصلاح الزووم على الهواتف */
-    }
-    @media (min-width: 1024px) {
-      .info-bg {
-        background-attachment: fixed; /* تبقى ثابتة على الحاسوب فقط */
-      }
-    }
-    /* إصلاح عرض الفيديو والصورة بالكامل على الهاتف دون قص */
-    @media (max-width: 767px) {
-      .hero-video {
-        object-fit: contain;
-        background-color: #0f172a;
-      }
-      #hero {
-        min-height: 75vh;
-        background-color: #0f172a;
-      }
-      .info-bg {
-        background-size: contain;
-        background-color: #0f172a;
-      }
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.15);
     }
     .btn-pulse {
       animation: pulse-ring 2s infinite;
@@ -75,14 +40,23 @@
       100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
     }
     .fade-slide {
-      transition: all 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: all 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    /* خلفية الصورة على الحاسوب فقط */
+    @media (min-width: 768px) {
+      .about-desktop-bg {
+        background-image: url('https://i.ibb.co/b5Byqcvp/webp.webp');
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+      }
     }
   </style>
 </head>
 <body class="overflow-x-hidden">
 
   <!-- Navbar -->
-  <header class="fixed top-0 inset-x-0 z-50 transition-all duration-300 bg-slate-950/60 backdrop-blur-md border-b border-white/10">
+  <header class="fixed top-0 inset-x-0 z-50 transition-all duration-300 bg-slate-950/75 backdrop-blur-md border-b border-white/10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
       <a href="#hero" class="flex items-center gap-3 text-white font-extrabold text-xl tracking-wide">
         <img src="https://i.ibb.co/QjFkz8Ly/50257039-107095320399172-3642756793907544064-n.webp" alt="Souf Academÿ Logo" class="w-11 h-11 rounded-xl object-cover shadow-lg border border-white/20 bg-white" />
@@ -106,39 +80,45 @@
     </div>
   </header>
 
-  <!-- Hero Section with Cloudinary Auto-playing Video (No blue tint) -->
-  <section id="hero" class="relative min-h-[75vh] md:min-h-screen flex items-center justify-center overflow-hidden pt-20 bg-slate-950">
-    <video class="hero-video" autoplay loop muted playsinline>
-      <source src="https://res.cloudinary.com/qkwayoid/video/upload/v1797689306/gemini_generated_video_7a7301a1.mp4" type="video/mp4" />
-    </video>
+  <!-- Hero Section -->
+  <section id="hero" class="relative pt-24 pb-16 md:pt-20 md:pb-0 md:min-h-screen flex flex-col md:items-center md:justify-center overflow-hidden bg-gradient-to-b from-slate-950 via-slate-900 to-slate-950">
 
-    <!-- Subtle dark vignette only for text readability (no blue tint) -->
-    <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-black/40 z-10"></div>
+    <!-- Video Container: Card 16:9 on Mobile / Fullscreen Background on Desktop -->
+    <div class="px-4 md:px-0 md:absolute md:inset-0 md:w-full md:h-full md:z-0 mb-8 md:mb-0">
+      <div class="relative w-full aspect-video md:aspect-auto md:h-full rounded-2xl md:rounded-none overflow-hidden shadow-2xl md:shadow-none border border-white/15 md:border-none">
+        <video class="w-full h-full object-cover" autoplay loop muted playsinline>
+          <source src="https://res.cloudinary.com/qkwayoid/video/upload/v1797689306/gemini_generated_video_7a7301a1.mp4" type="video/mp4" />
+        </video>
+        <!-- Subtle vignette only on desktop for text readability -->
+        <div class="hidden md:block absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-black/40"></div>
+      </div>
+    </div>
 
+    <!-- Hero Content -->
     <div class="relative z-20 max-w-5xl mx-auto px-4 sm:px-6 text-center text-white">
-      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass text-xs sm:text-sm font-semibold mb-6">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass text-xs sm:text-sm font-semibold mb-5">
         <span class="w-2 h-2 rounded-full bg-amber-400"></span>
         <span id="heroBadge" data-ar="التكوين المهني • اللغات • الدروس الخصوصية" data-fr="Formation Pro • Langues • Cours de Soutien">
           التكوين المهني • اللغات • الدروس الخصوصية
         </span>
       </div>
 
-      <h1 id="heroTitle" class="fade-slide text-3xl sm:text-5xl md:text-6xl font-black leading-tight drop-shadow-lg mb-5" data-ar="ابنِ مستقبلك المهني بثقة مع Souf Academÿ" data-fr="Construisez votre avenir professionnel avec Souf Academÿ">
+      <h1 id="heroTitle" class="fade-slide text-3xl sm:text-5xl md:text-6xl font-black leading-tight drop-shadow-lg mb-4" data-ar="ابنِ مستقبلك المهني بثقة مع Souf Academÿ" data-fr="Construisez votre avenir professionnel avec Souf Academÿ">
         ابنِ مستقبلك المهني بثقة مع <span class="text-amber-400">Souf Academÿ</span>
       </h1>
 
-      <p id="heroDesc" class="fade-slide max-w-2xl mx-auto text-base sm:text-lg text-white/90 leading-relaxed mb-8 drop-shadow" data-ar="برامج تكوين مهني معتمدة، دورات لغات عملية، ودروس دعم لجميع الأطوار بإشراف أساتذة ذوي خبرة." data-fr="Formations professionnelles certifiées, cours de langues pratiques et soutien scolaire pour tous les niveaux.">
+      <p id="heroDesc" class="fade-slide max-w-2xl mx-auto text-sm sm:text-lg text-white/90 leading-relaxed mb-7 drop-shadow" data-ar="برامج تكوين مهني معتمدة، دورات لغات عملية، ودروس دعم لجميع الأطوار بإشراف أساتذة ذوي خبرة." data-fr="Formations professionnelles certifiées, cours de langues pratiques et soutien scolaire pour tous les niveaux.">
         برامج تكوين مهني معتمدة، دورات لغات عملية، ودروس دعم لجميع الأطوار بإشراف أساتذة ذوي خبرة.
       </p>
 
       <!-- Slider Indicators -->
-      <div class="flex flex-wrap items-center justify-center gap-3 mb-8">
-        <button onclick="setSlide(0)" class="slide-btn px-4 py-2 rounded-xl text-sm font-bold transition bg-amber-500 text-slate-950 shadow-lg" data-ar="التكوين المهني" data-fr="Formation Pro">التكوين المهني</button>
-        <button onclick="setSlide(1)" class="slide-btn px-4 py-2 rounded-xl text-sm font-bold transition glass text-white hover:bg-white/25" data-ar="تعليم اللغات" data-fr="Langues">تعليم اللغات</button>
-        <button onclick="setSlide(2)" class="slide-btn px-4 py-2 rounded-xl text-sm font-bold transition glass text-white hover:bg-white/25" data-ar="الدروس الخصوصية" data-fr="Soutien Scolaire">الدروس الخصوصية</button>
+      <div class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 mb-7">
+        <button onclick="setSlide(0)" class="slide-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-amber-500 text-slate-950 shadow-lg" data-ar="التكوين المهني" data-fr="Formation Pro">التكوين المهني</button>
+        <button onclick="setSlide(1)" class="slide-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition glass text-white hover:bg-white/25" data-ar="تعليم اللغات" data-fr="Langues">تعليم اللغات</button>
+        <button onclick="setSlide(2)" class="slide-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition glass text-white hover:bg-white/25" data-ar="الدروس الخصوصية" data-fr="Soutien Scolaire">الدروس الخصوصية</button>
       </div>
 
-      <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
         <a href="https://wa.me/213671727425" target="_blank" class="w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-green-600 hover:bg-green-500 text-white font-bold shadow-xl transition flex items-center justify-center gap-2">
           <span>واتساب: 0671727425</span>
         </a>
@@ -185,17 +165,23 @@
     </div>
   </section>
 
-  <!-- About / Platform Info Section with Academy Image Background -->
-  <section id="about" class="relative py-24 info-bg" style="background-image: url('https://i.ibb.co/b5Byqcvp/webp.webp');">
-    <div class="absolute inset-0 bg-slate-950/65"></div>
+  <!-- About / Platform Info Section -->
+  <section id="about" class="relative py-20 md:py-24 bg-slate-950 about-desktop-bg overflow-hidden">
+    <div class="hidden md:block absolute inset-0 bg-slate-950/70"></div>
+
     <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-white">
+      <!-- Image Card shown beautifully on Mobile -->
+      <div class="md:hidden mb-8 rounded-2xl overflow-hidden shadow-2xl border border-white/15">
+        <img src="https://i.ibb.co/b5Byqcvp/webp.webp" alt="Souf Academÿ Building" class="w-full h-auto object-cover" />
+      </div>
+
       <div class="max-w-3xl mb-12">
         <span class="inline-block px-4 py-1 rounded-full bg-amber-500/20 text-amber-400 border border-amber-400/30 text-sm font-bold mb-4" data-ar="لماذا Souf Academÿ؟" data-fr="Pourquoi Souf Academÿ ?">لماذا Souf Academÿ؟</span>
         <h2 class="text-3xl sm:text-4xl font-black mb-4" data-ar="بيئة تعليمية حديثة ومرافقة مستمرة حتى النجاح" data-fr="Un cadre moderne et un accompagnement continu">بيئة تعليمية حديثة ومرافقة مستمرة حتى النجاح</h2>
-        <p class="text-white/85 text-lg leading-relaxed" data-ar="نضع خبرتنا ومرافقنا المجهزة تحت تصرف الطلبة والمتكونين لضمان جودة تعليمية عالية وتجربة تكوين متكاملة." data-fr="Nous mettons notre expertise et nos locaux équipés au service des apprenants pour garantir un enseignement de qualité.">نضع خبرتنا ومرافقنا المجهزة تحت تصرف الطلبة والمتكونين لضمان جودة تعليمية عالية وتجربة تكوين متكاملة.</p>
+        <p class="text-white/85 text-base sm:text-lg leading-relaxed" data-ar="نضع خبرتنا ومرافقنا المجهزة تحت تصرف الطلبة والمتكونين لضمان جودة تعليمية عالية وتجربة تكوين متكاملة." data-fr="Nous mettons notre expertise et nos locaux équipés au service des apprenants pour garantir un enseignement de qualité.">نضع خبرتنا ومرافقنا المجهزة تحت تصرف الطلبة والمتكونين لضمان جودة تعليمية عالية وتجربة تكوين متكاملة.</p>
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
         <div class="glass-dark p-6 rounded-2xl">
           <div class="text-3xl font-black text-amber-400 mb-2">+100%</div>
           <p class="font-bold text-white mb-1" data-ar="متابعة تطبيقية" data-fr="Suivi pratique">متابعة تطبيقية</p>
@@ -291,9 +277,9 @@
 
       document.querySelectorAll('.slide-btn').forEach((btn, i) => {
         if (i === index) {
-          btn.className = 'slide-btn px-4 py-2 rounded-xl text-sm font-bold transition bg-amber-500 text-slate-950 shadow-lg';
+          btn.className = 'slide-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-amber-500 text-slate-950 shadow-lg';
         } else {
-          btn.className = 'slide-btn px-4 py-2 rounded-xl text-sm font-bold transition glass text-white hover:bg-white/25';
+          btn.className = 'slide-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition glass text-white hover:bg-white/25';
         }
       });
     }
