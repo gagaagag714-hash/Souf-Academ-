@@ -1,1041 +1,292 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" class="scroll-smooth">
+<html lang="ar" dir="rtl" id="htmlRoot">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Souf Academÿ | التكوين المهني، اللغات والدروس الخصوصية</title>
-
-  <!-- Google Fonts: Cairo (Arabic) & Plus Jakarta Sans (French) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
-    rel="stylesheet"
-  />
-
-  <!-- Tailwind CSS via CDN -->
+  <title>Souf Academÿ | التكوين المهني واللغات</title>
   <script src="https://cdn.tailwindcss.com"></script>
-
-  <!-- Lucide Icons via CDN -->
-  <script src="https://unpkg.com/lucide@latest"></script>
-
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            ar: ['Cairo', 'sans-serif'],
-            fr: ['"Plus Jakarta Sans"', 'sans-serif'],
-          },
-        },
-      },
-    };
-  </script>
-
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --theme-bg: #1E293B;
-      --theme-accent: #C59B4E;
-      --theme-dark: #0F172A;
-      --theme-glow: rgba(197, 155, 78, 0.25);
-      --ivory: #FAF9F6;
-      --charcoal: #1E242B;
+      --primary: #d97706;
+      --primary-dark: #b45309;
+      --accent: #0f172a;
     }
-
     body {
-      font-family: 'Cairo', sans-serif;
-      background-color: var(--ivory);
-      color: var(--charcoal);
-      transition: background-color 0.6s ease, color 0.6s ease;
-      overflow-x: hidden;
+      font-family: 'Cairo', 'Poppins', sans-serif;
+      scroll-behavior: smooth;
+      background-color: #f8fafc;
+      color: #0f172a;
     }
-
-    html[lang="fr"] body {
-      font-family: 'Plus Jakarta Sans', sans-serif;
+    .glass {
+      background: rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.25);
     }
-
-    /* Smooth global theme transitions */
-    .theme-transition {
-      transition:
-        background-color 0.6s cubic-bezier(0.22, 1, 0.36, 1),
-        border-color 0.6s cubic-bezier(0.22, 1, 0.36, 1),
-        color 0.6s cubic-bezier(0.22, 1, 0.36, 1),
-        box-shadow 0.6s cubic-bezier(0.22, 1, 0.36, 1),
-        opacity 0.5s ease;
-    }
-
-    .dynamic-bg {
-      background-color: var(--theme-bg);
-    }
-
-    .dynamic-accent-bg {
-      background-color: var(--theme-accent);
-    }
-
-    .dynamic-accent-text {
-      color: var(--theme-accent);
-    }
-
-    .dynamic-primary-text {
-      color: var(--theme-bg);
-    }
-
-    .dynamic-glow {
-      box-shadow: 0 24px 60px -20px var(--theme-glow);
-    }
-
-    /* Subtle natural vignette over the school photo — ZERO blue tint wash */
-    .hero-overlay {
-      background: linear-gradient(
-        to top,
-        rgba(15, 23, 42, 0.68) 0%,
-        rgba(15, 23, 42, 0.28) 45%,
-        rgba(15, 23, 42, 0.12) 100%
-      );
-    }
-
-    @media (min-width: 1024px) {
-      html[dir="rtl"] .hero-overlay {
-        background: linear-gradient(
-          to left,
-          rgba(15, 23, 42, 0.72) 0%,
-          rgba(15, 23, 42, 0.42) 48%,
-          rgba(15, 23, 42, 0.08) 100%
-        );
-      }
-      html[dir="ltr"] .hero-overlay {
-        background: linear-gradient(
-          to right,
-          rgba(15, 23, 42, 0.72) 0%,
-          rgba(15, 23, 42, 0.42) 48%,
-          rgba(15, 23, 42, 0.08) 100%
-        );
-      }
-    }
-
-    /* Glassmorphism panels */
-    .glass-nav {
-      background: rgba(250, 249, 246, 0.86);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid rgba(30, 36, 43, 0.08);
-    }
-
     .glass-dark {
-      background: rgba(15, 23, 42, 0.48);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       border: 1px solid rgba(255, 255, 255, 0.18);
     }
-
-    .editorial-card {
-      background: #FFFFFF;
-      border: 1px solid rgba(30, 36, 43, 0.08);
+    .hero-video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0;
     }
-
-    /* Slide text animation */
-    @keyframes fadeUpScale {
-      0% {
-        opacity: 0;
-        transform: translateY(16px) scale(0.99);
-      }
-      100% {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
+    .info-bg {
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
     }
-
-    .animate-slide-in {
-      animation: fadeUpScale 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    .btn-pulse {
+      animation: pulse-ring 2s infinite;
     }
-
-    /* Subtle pulse for floating WhatsApp button */
-    @keyframes waPulse {
-      0%, 100% {
-        box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.5);
-      }
-      50% {
-        box-shadow: 0 0 0 14px rgba(34, 197, 94, 0);
-      }
+    @keyframes pulse-ring {
+      0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.65); }
+      70% { box-shadow: 0 0 0 14px rgba(34, 197, 94, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
     }
-
-    .wa-pulse {
-      animation: waPulse 2.4s infinite;
+    .fade-slide {
+      transition: all 0.6s cubic-bezier(0.22, 1, 0.36, 1);
     }
   </style>
 </head>
-<body class="antialiased selection:bg-slate-900 selection:text-white">
-  <!-- 1. Sticky Glass Navbar -->
-  <header class="fixed top-0 inset-x-0 z-50 px-4 sm:px-6 lg:px-10 pt-3 sm:pt-4">
-    <nav class="max-w-7xl mx-auto glass-nav rounded-2xl px-4 sm:px-6 py-3 flex items-center justify-between gap-4 shadow-lg shadow-slate-900/5">
-      <!-- Brand -->
-      <a href="#hero" class="flex items-center gap-3 group shrink-0">
-        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl overflow-hidden bg-white p-0.5 shadow-sm ring-1 ring-slate-900/10 group-hover:scale-105 transition-transform">
-          <img
-            src="https://i.ibb.co/QjFkz8Ly/50257039-107095320399172-3642756793907544064-n.webp"
-            alt="Souf Academÿ Logo"
-            class="w-full h-full object-cover rounded-[10px]"
-            onerror="this.src='https://placehold.co/100x100/1E293B/C59B4E?text=SA'"
-          />
-        </div>
-        <div class="leading-tight">
-          <span class="block text-base sm:text-lg font-extrabold tracking-tight text-slate-900">Souf Academÿ</span>
-          <span id="nav-subtitle" class="hidden sm:block text-[11px] font-semibold text-slate-500"></span>
-        </div>
+<body class="overflow-x-hidden">
+
+  <!-- Navbar -->
+  <header class="fixed top-0 inset-x-0 z-50 transition-all duration-300 bg-slate-950/60 backdrop-blur-md border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <a href="#hero" class="flex items-center gap-3 text-white font-extrabold text-xl tracking-wide">
+        <span class="w-10 h-10 rounded-xl bg-amber-500 flex items-center justify-center text-slate-950 font-black shadow-lg">SA</span>
+        <span>Souf <span class="text-amber-400">Academÿ</span></span>
       </a>
 
-      <!-- Quick Links (Desktop) -->
-      <div class="hidden lg:flex items-center gap-7 text-sm font-bold text-slate-600">
-        <a href="#hero" id="nav-home" class="hover:text-slate-900 transition-colors"></a>
-        <a href="#programs" id="nav-programs" class="hover:text-slate-900 transition-colors"></a>
-        <a href="#why-us" id="nav-why" class="hover:text-slate-900 transition-colors"></a>
-        <a href="#contact" id="nav-contact" class="hover:text-slate-900 transition-colors"></a>
-      </div>
+      <nav class="hidden md:flex items-center gap-8 text-sm font-semibold text-white/90">
+        <a href="#programs" class="hover:text-amber-400 transition" data-ar="برامجنا" data-fr="Nos Programmes">برامجنا</a>
+        <a href="#about" class="hover:text-amber-400 transition" data-ar="عن الأكاديمية" data-fr="À Propos">عن الأكاديمية</a>
+        <a href="#contact" class="hover:text-amber-400 transition" data-ar="تواصل معنا" data-fr="Contact">تواصل معنا</a>
+      </nav>
 
-      <!-- Actions: Language Toggle + Primary CTA -->
-      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
-        <button
-          id="lang-toggle"
-          type="button"
-          class="bg-slate-900/5 hover:bg-slate-900/10 border border-slate-900/10 px-3 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-800 flex items-center gap-1.5 transition-all cursor-pointer"
-          aria-label="Toggle Language"
-        >
-          <i data-lucide="globe" class="w-4 h-4"></i>
-          <span id="lang-label">FR | عربي</span>
+      <div class="flex items-center gap-3">
+        <button id="langToggle" onclick="toggleLang()" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs font-bold border border-white/20 transition">
+          FR
         </button>
-
-        <a
-          id="nav-cta"
-          href="#contact"
-          class="hidden sm:inline-flex items-center gap-2 dynamic-bg theme-transition hover:brightness-110 text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl shadow-md"
-        >
-          <i data-lucide="message-circle" class="w-4 h-4"></i>
-          <span id="nav-cta-text"></span>
+        <a href="#contact" class="hidden sm:inline-flex px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-sm font-bold transition shadow-lg" data-ar="سجّل الآن" data-fr="S'inscrire">
+          سجّل الآن
         </a>
       </div>
-    </nav>
+    </div>
   </header>
 
-  <!-- 2. Full-Viewport Dynamic Hero Slider (Crisp School Image, No Blue Wash) -->
-  <section id="hero" class="relative min-h-screen flex flex-col justify-end lg:justify-center pt-28 pb-10 sm:pt-32 sm:pb-12 px-4 sm:px-6 lg:px-10 overflow-hidden">
-    <!-- Hero Background Image with Subtle Natural Vignette -->
-    <div class="absolute inset-0 -z-20">
-      <img
-        src="https://i.ibb.co/b5Byqcvp/webp.webp"
-        alt="Souf Academÿ Campus"
-        class="w-full h-full object-cover object-center"
-        onerror="this.style.display='none'"
-      />
-      <div class="hero-overlay absolute inset-0"></div>
+  <!-- Hero Section with Cloudinary Auto-playing Video (No blue tint) -->
+  <section id="hero" class="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
+    <video class="hero-video" autoplay loop muted playsinline>
+      <source src="https://res.cloudinary.com/qkwayoid/video/upload/v1797689306/gemini_generated_video_7a7301a1.mp4" type="video/mp4" />
+    </video>
+
+    <!-- Subtle dark vignette only for text readability (no blue tint) -->
+    <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-black/40 z-10"></div>
+
+    <div class="relative z-20 max-w-5xl mx-auto px-4 sm:px-6 text-center text-white">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass text-xs sm:text-sm font-semibold mb-6">
+        <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+        <span id="heroBadge" data-ar="التكوين المهني • اللغات • الدروس الخصوصية" data-fr="Formation Pro • Langues • Cours de Soutien">
+          التكوين المهني • اللغات • الدروس الخصوصية
+        </span>
+      </div>
+
+      <h1 id="heroTitle" class="fade-slide text-4xl sm:text-5xl md:text-6xl font-black leading-tight drop-shadow-lg mb-5" data-ar="ابنِ مستقبلك المهني بثقة مع Souf Academÿ" data-fr="Construisez votre avenir professionnel avec Souf Academÿ">
+        ابنِ مستقبلك المهني بثقة مع <span class="text-amber-400">Souf Academÿ</span>
+      </h1>
+
+      <p id="heroDesc" class="fade-slide max-w-2xl mx-auto text-base sm:text-lg text-white/90 leading-relaxed mb-8 drop-shadow" data-ar="برامج تكوين مهني معتمدة، دورات لغات عملية، ودروس دعم لجميع الأطوار بإشراف أساتذة ذوي خبرة." data-fr="Formations professionnelles certifiées, cours de langues pratiques et soutien scolaire pour tous les niveaux.">
+        برامج تكوين مهني معتمدة، دورات لغات عملية، ودروس دعم لجميع الأطوار بإشراف أساتذة ذوي خبرة.
+      </p>
+
+      <!-- Slider Indicators -->
+      <div class="flex flex-wrap items-center justify-center gap-3 mb-8">
+        <button onclick="setSlide(0)" class="slide-btn px-4 py-2 rounded-xl text-sm font-bold transition bg-amber-500 text-slate-950 shadow-lg" data-ar="التكوين المهني" data-fr="Formation Pro">التكوين المهني</button>
+        <button onclick="setSlide(1)" class="slide-btn px-4 py-2 rounded-xl text-sm font-bold transition glass text-white hover:bg-white/25" data-ar="تعليم اللغات" data-fr="Langues">تعليم اللغات</button>
+        <button onclick="setSlide(2)" class="slide-btn px-4 py-2 rounded-xl text-sm font-bold transition glass text-white hover:bg-white/25" data-ar="الدروس الخصوصية" data-fr="Soutien Scolaire">الدروس الخصوصية</button>
+      </div>
+
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a href="https://wa.me/213671727425" target="_blank" class="w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-green-600 hover:bg-green-500 text-white font-bold shadow-xl transition flex items-center justify-center gap-2">
+          <span>واتساب: 0671727425</span>
+        </a>
+        <a href="https://wa.me/213671727429" target="_blank" class="w-full sm:w-auto px-8 py-3.5 rounded-2xl glass hover:bg-white/25 text-white font-bold shadow-xl transition flex items-center justify-center gap-2">
+          <span>واتساب: 0671727429</span>
+        </a>
+      </div>
     </div>
+  </section>
 
-    <div class="max-w-7xl mx-auto w-full flex-1 flex flex-col justify-end lg:justify-center">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end lg:items-center">
-        <!-- Main Slide Copy -->
-        <div id="hero-content" class="lg:col-span-7 space-y-5 sm:space-y-6 animate-slide-in">
-          <!-- Active Category Badge -->
-          <div class="inline-flex items-center gap-2 glass-dark px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold text-white shadow-sm">
-            <span class="w-2.5 h-2.5 rounded-full dynamic-accent-bg theme-transition"></span>
-            <span id="hero-badge"></span>
-          </div>
+  <!-- Programs Section -->
+  <section id="programs" class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <h2 class="text-3xl sm:text-4xl font-black text-slate-900 mb-3" data-ar="برامجنا التعليمية" data-fr="Nos Programmes de Formation">برامجنا التعليمية</h2>
+        <p class="text-slate-600" data-ar="اختر المسار المناسب لطموحك وابدأ رحلتك معنا اليوم." data-fr="Choisissez le parcours adapté à votre ambition et commencez dès aujourd'hui.">اختر المسار المناسب لطموحك وابدأ رحلتك معنا اليوم.</p>
+      </div>
 
-          <!-- Large Bold Headline -->
-          <h1
-            id="hero-title"
-            class="text-3xl sm:text-5xl lg:text-6xl font-black leading-[1.16] tracking-tight text-white drop-shadow-md"
-          ></h1>
-
-          <!-- One-Line Description -->
-          <p
-            id="hero-desc"
-            class="text-base sm:text-lg lg:text-xl text-white/95 font-medium max-w-2xl leading-relaxed drop-shadow"
-          ></p>
-
-          <!-- Action Buttons -->
-          <div class="flex flex-wrap items-center gap-3 sm:gap-4 pt-1">
-            <a
-              id="hero-wa-btn"
-              href="#"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-flex items-center justify-center gap-2.5 dynamic-bg theme-transition hover:brightness-110 text-white font-extrabold text-sm sm:text-base px-6 sm:px-7 py-3.5 sm:py-4 rounded-2xl shadow-xl transition-all hover:-translate-y-0.5 border border-white/15"
-            >
-              <i data-lucide="message-circle" class="w-5 h-5" style="color: var(--theme-accent)"></i>
-              <span id="hero-wa-text"></span>
-            </a>
-
-            <a
-              href="#programs"
-              class="inline-flex items-center justify-center gap-2 glass-dark hover:bg-white/20 text-white font-bold text-sm sm:text-base px-6 py-3.5 sm:py-4 rounded-2xl transition-all"
-            >
-              <span id="hero-explore-text"></span>
-              <i id="hero-explore-icon" data-lucide="arrow-down" class="w-4 h-4"></i>
-            </a>
-          </div>
-
-          <!-- Prev / Next & Pill Tabs -->
-          <div class="flex flex-wrap items-center gap-3 pt-3">
-            <div class="flex items-center gap-2">
-              <button
-                id="prev-slide"
-                type="button"
-                class="glass-dark hover:bg-white/25 w-10 h-10 rounded-xl flex items-center justify-center text-white transition-all cursor-pointer"
-                aria-label="Previous slide"
-              >
-                <i data-lucide="chevron-right" class="w-5 h-5"></i>
-              </button>
-              <button
-                id="next-slide"
-                type="button"
-                class="glass-dark hover:bg-white/25 w-10 h-10 rounded-xl flex items-center justify-center text-white transition-all cursor-pointer"
-                aria-label="Next slide"
-              >
-                <i data-lucide="chevron-left" class="w-5 h-5"></i>
-              </button>
-            </div>
-
-            <div id="pill-tabs" class="flex flex-wrap items-center gap-2"></div>
-          </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <!-- Card 1 -->
+        <div class="p-8 rounded-3xl bg-slate-50 border border-slate-200 hover:border-amber-500 hover:shadow-xl transition group">
+          <div class="w-14 h-14 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center text-2xl font-black mb-6 group-hover:scale-110 transition">01</div>
+          <h3 class="text-xl font-extrabold text-slate-900 mb-3" data-ar="التكوين المهني والتمهين" data-fr="Formation Professionnelle & Apprentissage">التكوين المهني والتمهين</h3>
+          <p class="text-slate-600 leading-relaxed mb-6" data-ar="تخصصات عملية مطلوبة في سوق العمل مع متابعة تطبيقية وشهادات معترف بها." data-fr="Spécialités pratiques recherchées sur le marché du travail avec encadrement appliqué et certificats.">تخصصات عملية مطلوبة في سوق العمل مع متابعة تطبيقية وشهادات معترف بها.</p>
+          <a href="#contact" class="text-amber-600 font-bold hover:text-amber-700" data-ar="اطلب التفاصيل ←" data-fr="En savoir plus →">اطلب التفاصيل ←</a>
         </div>
 
-        <!-- Subtle Program Switcher Cards (Desktop) -->
-        <div class="hidden lg:block lg:col-span-5 space-y-3">
-          <div id="hero-cards" class="space-y-3"></div>
+        <!-- Card 2 -->
+        <div class="p-8 rounded-3xl bg-slate-50 border border-slate-200 hover:border-amber-500 hover:shadow-xl transition group">
+          <div class="w-14 h-14 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center text-2xl font-black mb-6 group-hover:scale-110 transition">02</div>
+          <h3 class="text-xl font-extrabold text-slate-900 mb-3" data-ar="تعليم اللغات الحية" data-fr="Enseignement des Langues">تعليم اللغات الحية</h3>
+          <p class="text-slate-600 leading-relaxed mb-6" data-ar="دورات مكثفة وعادية في الفرنسية، الإنجليزية، ولغات أخرى بأسلوب تفاعلي يركز على المحادثة." data-fr="Cours intensifs et réguliers en français, anglais et autres langues axés sur la communication.">دورات مكثفة وعادية في الفرنسية، الإنجليزية، ولغات أخرى بأسلوب تفاعلي يركز على المحادثة.</p>
+          <a href="#contact" class="text-amber-600 font-bold hover:text-amber-700" data-ar="اطلب التفاصيل ←" data-fr="En savoir plus →">اطلب التفاصيل ←</a>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="p-8 rounded-3xl bg-slate-50 border border-slate-200 hover:border-amber-500 hover:shadow-xl transition group">
+          <div class="w-14 h-14 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center text-2xl font-black mb-6 group-hover:scale-110 transition">03</div>
+          <h3 class="text-xl font-extrabold text-slate-900 mb-3" data-ar="الدروس الخصوصية والدعم" data-fr="Cours Particuliers & Soutien">الدروس الخصوصية والدعم</h3>
+          <p class="text-slate-600 leading-relaxed mb-6" data-ar="أفواج مصغرة لمتابعة التلاميذ في جميع المواد الأساسية وضمان التفوق في الامتحانات الرسمية." data-fr="Groupes réduits pour un suivi personnalisé dans les matières essentielles et la réussite aux examens.">أفواج مصغرة لمتابعة التلاميذ في جميع المواد الأساسية وضمان التفوق في الامتحانات الرسمية.</p>
+          <a href="#contact" class="text-amber-600 font-bold hover:text-amber-700" data-ar="اطلب التفاصيل ←" data-fr="En savoir plus →">اطلب التفاصيل ←</a>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 3. Programs Overview Grid (Bento-Style) -->
-  <section id="programs" class="py-20 sm:py-24 px-4 sm:px-6 lg:px-10 bg-[#FAF9F6]">
-    <div class="max-w-7xl mx-auto">
-      <div class="text-center max-w-2xl mx-auto mb-12 sm:mb-16 space-y-3">
-        <span id="programs-eyebrow" class="inline-block dynamic-bg theme-transition text-white px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider"></span>
-        <h2 id="programs-title" class="text-3xl sm:text-4xl font-black text-slate-900"></h2>
-        <p id="programs-subtitle" class="text-slate-600 text-base sm:text-lg"></p>
+  <!-- About / Platform Info Section with Academy Image Background -->
+  <!-- استبدل رابط الصورة أدناه برابط صورة مبنى الأكاديمية المباشر (أو ./academy.jpg إذا رفعتها في GitHub) -->
+  <section id="about" class="relative py-24 info-bg" style="background-image: url('./academy.jpg');">
+    <div class="absolute inset-0 bg-slate-950/70"></div>
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-white">
+      <div class="max-w-3xl mb-12">
+        <span class="inline-block px-4 py-1 rounded-full bg-amber-500/20 text-amber-400 border border-amber-400/30 text-sm font-bold mb-4" data-ar="لماذا Souf Academÿ؟" data-fr="Pourquoi Souf Academÿ ?">لماذا Souf Academÿ؟</span>
+        <h2 class="text-3xl sm:text-4xl font-black mb-4" data-ar="بيئة تعليمية حديثة ومرافقة مستمرة حتى النجاح" data-fr="Un cadre moderne et un accompagnement continu">بيئة تعليمية حديثة ومرافقة مستمرة حتى النجاح</h2>
+        <p class="text-white/85 text-lg leading-relaxed" data-ar="نضع خبرتنا ومرافقنا المجهزة تحت تصرف الطلبة والمتكونين لضمان جودة تعليمية عالية وتجربة تكوين متكاملة." data-fr="Nous mettons notre expertise et nos locaux équipés au service des apprenants pour garantir un enseignement de qualité.">نضع خبرتنا ومرافقنا المجهزة تحت تصرف الطلبة والمتكونين لضمان جودة تعليمية عالية وتجربة تكوين متكاملة.</p>
       </div>
 
-      <div id="bento-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
-    </div>
-  </section>
-
-  <!-- 4. Why Choose Souf Academÿ -->
-  <section id="why-us" class="py-12 sm:py-20 px-4 sm:px-6 lg:px-10 bg-[#FAF9F6]">
-    <div class="max-w-7xl mx-auto editorial-card rounded-3xl p-6 sm:p-10 lg:p-14 dynamic-glow theme-transition">
-      <div class="text-center max-w-2xl mx-auto mb-12 space-y-3">
-        <span id="why-eyebrow" class="inline-block dynamic-accent-bg theme-transition px-4 py-1 rounded-full text-xs font-bold text-slate-950"></span>
-        <h2 id="why-title" class="text-3xl sm:text-4xl font-black text-slate-900"></h2>
-        <p id="why-subtitle" class="text-slate-600 text-sm sm:text-base"></p>
-      </div>
-
-      <div id="trust-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
-    </div>
-  </section>
-
-  <!-- 5. Contact & Location Section (Single-Number Smart Routing) -->
-  <section id="contact" class="py-20 sm:py-24 px-4 sm:px-6 lg:px-10 bg-[#FAF9F6]">
-    <div class="max-w-7xl mx-auto">
-      <div class="text-center max-w-2xl mx-auto mb-12 space-y-3">
-        <span id="contact-eyebrow" class="inline-block bg-slate-900/5 border border-slate-900/10 px-4 py-1.5 rounded-full text-xs font-bold text-slate-700"></span>
-        <h2 id="contact-title" class="text-3xl sm:text-4xl font-black text-slate-900"></h2>
-        <p id="contact-subtitle" class="text-slate-600 text-sm sm:text-base"></p>
-      </div>
-
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8">
-        <!-- Smart Single-Number Department Switcher + Location -->
-        <div class="lg:col-span-5 space-y-5">
-          <!-- Single Active Number Card with Segmented Department Toggle -->
-          <div class="editorial-card rounded-3xl p-6 sm:p-7 space-y-6 shadow-sm">
-            <!-- Segmented Switcher -->
-            <div class="grid grid-cols-2 gap-1.5 bg-slate-100 p-1.5 rounded-2xl">
-              <button
-                id="dept-tab-1"
-                type="button"
-                onclick="setDepartment(0)"
-                class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold transition-all cursor-pointer"
-              ></button>
-              <button
-                id="dept-tab-2"
-                type="button"
-                onclick="setDepartment(1)"
-                class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold transition-all cursor-pointer"
-              ></button>
-            </div>
-
-            <!-- Active Single Number Display -->
-            <div class="flex items-center gap-4">
-              <div class="w-14 h-14 rounded-2xl dynamic-bg theme-transition flex items-center justify-center text-white shrink-0 shadow-md">
-                <i data-lucide="phone" class="w-6 h-6" style="color: var(--theme-accent)"></i>
-              </div>
-              <div class="min-w-0">
-                <p id="active-dept-label" class="text-xs font-bold text-slate-500"></p>
-                <p id="active-phone-display" class="text-2xl font-black text-slate-900 tracking-wider mt-0.5" dir="ltr"></p>
-              </div>
-            </div>
-
-            <!-- Direct Actions for the Active Single Number -->
-            <div class="grid grid-cols-2 gap-3">
-              <a
-                id="active-call-link"
-                href="#"
-                class="bg-slate-100 hover:bg-slate-200 rounded-xl py-3 text-center text-sm font-bold text-slate-800 flex items-center justify-center gap-2 transition-all"
-              >
-                <i data-lucide="phone-call" class="w-4 h-4"></i>
-                <span class="call-text"></span>
-              </a>
-              <a
-                id="active-wa-link"
-                href="#"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="bg-emerald-600 hover:bg-emerald-500 rounded-xl py-3 text-center text-sm font-bold text-white flex items-center justify-center gap-2 transition-all shadow-sm"
-              >
-                <i data-lucide="message-circle" class="w-4 h-4"></i>
-                <span class="wa-short-text"></span>
-              </a>
-            </div>
-          </div>
-
-          <!-- Google Maps Location Card -->
-          <div class="editorial-card rounded-3xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-sm">
-            <div class="flex items-center gap-4">
-              <div class="w-12 h-12 rounded-2xl dynamic-accent-bg theme-transition flex items-center justify-center text-slate-950 shrink-0">
-                <i data-lucide="map-pin" class="w-5 h-5"></i>
-              </div>
-              <div>
-                <p id="location-label" class="text-xs font-bold text-slate-500"></p>
-                <p id="location-name" class="text-base font-extrabold text-slate-900"></p>
-              </div>
-            </div>
-            <a
-              href="https://maps.app.goo.gl/4g24JYa9hPTxnKp96"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-flex items-center justify-center gap-2 dynamic-bg theme-transition text-white hover:brightness-110 font-extrabold text-sm px-5 py-3 rounded-xl transition-all shrink-0 shadow-sm"
-            >
-              <i data-lucide="navigation" class="w-4 h-4"></i>
-              <span id="maps-btn-text"></span>
-            </a>
-          </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="glass-dark p-6 rounded-2xl">
+          <div class="text-3xl font-black text-amber-400 mb-2">+100%</div>
+          <p class="font-bold text-white mb-1" data-ar="متابعة تطبيقية" data-fr="Suivi pratique">متابعة تطبيقية</p>
+          <p class="text-sm text-white/75" data-ar="أفواج محدودة لضمان استيعاب الجميع." data-fr="Effectifs réduits pour un meilleur apprentissage.">أفواج محدودة لضمان استيعاب الجميع.</p>
         </div>
-
-        <!-- Smart Quick-Inquiry Card -->
-        <div class="lg:col-span-7 editorial-card rounded-3xl p-6 sm:p-8 lg:p-10 shadow-sm">
-          <div class="mb-6 space-y-1.5">
-            <h3 id="form-title" class="text-2xl font-black text-slate-900"></h3>
-            <p id="form-subtitle" class="text-sm text-slate-600"></p>
-          </div>
-
-          <form id="inquiry-form" class="space-y-5">
-            <div>
-              <label for="program-select" id="label-program" class="block text-sm font-bold text-slate-800 mb-2"></label>
-              <select
-                id="program-select"
-                class="w-full rounded-2xl bg-slate-50 border border-slate-200 px-4 py-3.5 text-slate-900 font-semibold focus:outline-none focus:ring-2 focus:ring-slate-900/20 transition-all"
-              ></select>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <label for="student-name" id="label-name" class="block text-sm font-bold text-slate-800 mb-2"></label>
-                <input
-                  id="student-name"
-                  type="text"
-                  class="w-full rounded-2xl bg-slate-50 border border-slate-200 px-4 py-3.5 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-slate-900/20 transition-all"
-                />
-              </div>
-              <div>
-                <label for="student-phone" id="label-phone" class="block text-sm font-bold text-slate-800 mb-2"></label>
-                <input
-                  id="student-phone"
-                  type="tel"
-                  dir="ltr"
-                  placeholder="06XX XX XX XX"
-                  class="w-full rounded-2xl bg-slate-50 border border-slate-200 px-4 py-3.5 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-slate-900/20 transition-all"
-                />
-              </div>
-            </div>
-
-            <button
-              type="submit"
-              class="w-full inline-flex items-center justify-center gap-3 dynamic-bg theme-transition hover:brightness-110 text-white font-extrabold text-base py-4 rounded-2xl shadow-lg transition-all hover:-translate-y-0.5 cursor-pointer"
-            >
-              <i data-lucide="send" class="w-5 h-5" style="color: var(--theme-accent)"></i>
-              <span id="form-submit-text"></span>
-            </button>
-          </form>
+        <div class="glass-dark p-6 rounded-2xl">
+          <div class="text-3xl font-black text-amber-400 mb-2">3</div>
+          <p class="font-bold text-white mb-1" data-ar="مسارات متكاملة" data-fr="3 Pôles majeurs">مسارات متكاملة</p>
+          <p class="text-sm text-white/75" data-ar="تكوين مهني، لغات، ودروس دعم." data-fr="Formation pro, langues et soutien scolaire.">تكوين مهني، لغات، ودروس دعم.</p>
+        </div>
+        <div class="glass-dark p-6 rounded-2xl">
+          <div class="text-3xl font-black text-amber-400 mb-2">24/7</div>
+          <p class="font-bold text-white mb-1" data-ar="استشارة وتوجيه" data-fr="Orientation & écoute">استشارة وتوجيه</p>
+          <p class="text-sm text-white/75" data-ar="تواصل مباشر وسريع عبر واتساب." data-fr="Contact rapide et direct via WhatsApp.">تواصل مباشر وسريع عبر واتساب.</p>
+        </div>
+        <div class="glass-dark p-6 rounded-2xl">
+          <div class="text-3xl font-black text-amber-400 mb-2">PRO</div>
+          <p class="font-bold text-white mb-1" data-ar="أساتذة أكفاء" data-fr="Formateurs qualifiés">أساتذة أكفاء</p>
+          <p class="text-sm text-white/75" data-ar="خبرة ميدانية وبيداغوجية متميزة." data-fr="Expérience pédagogique et professionnelle reconnue.">خبرة ميدانية وبيداغوجية متميزة.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 7. Footer -->
-  <footer class="border-t border-slate-200 py-10 px-4 sm:px-6 lg:px-10 bg-white">
-    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6">
-      <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-xl overflow-hidden bg-white p-0.5 ring-1 ring-slate-200">
-          <img
-            src="https://i.ibb.co/QjFkz8Ly/50257039-107095320399172-3642756793907544064-n.webp"
-            alt="Souf Academÿ"
-            class="w-full h-full object-cover rounded-[10px]"
-            onerror="this.src='https://placehold.co/100x100/1E293B/C59B4E?text=SA'"
-          />
-        </div>
-        <div>
-          <p class="font-extrabold text-slate-900">Souf Academÿ</p>
-          <p id="footer-copy" class="text-xs text-slate-500"></p>
-        </div>
-      </div>
+  <!-- Contact Section -->
+  <section id="contact" class="py-20 bg-slate-50">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 text-center">
+      <h2 class="text-3xl sm:text-4xl font-black text-slate-900 mb-4" data-ar="تواصل معنا والتسجيل السريع" data-fr="Contact & Inscription Rapide">تواصل معنا والتسجيل السريع</h2>
+      <p class="text-slate-600 mb-10" data-ar="اختر الرقم المناسب للتواصل المباشر عبر الهاتف أو واتساب." data-fr="Choisissez un numéro pour nous contacter directement par téléphone ou WhatsApp.">اختر الرقم المناسب للتواصل المباشر عبر الهاتف أو واتساب.</p>
 
-      <div class="flex flex-wrap items-center justify-center gap-5 text-sm font-semibold text-slate-600">
-        <a href="#hero" id="footer-home" class="hover:text-slate-900 transition-colors"></a>
-        <a href="#programs" id="footer-programs" class="hover:text-slate-900 transition-colors"></a>
-        <a href="#why-us" id="footer-why" class="hover:text-slate-900 transition-colors"></a>
-        <a href="#contact" id="footer-contact" class="hover:text-slate-900 transition-colors"></a>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-8">
+        <a href="https://wa.me/213671727425" target="_blank" class="p-6 rounded-2xl bg-white border border-slate-200 hover:border-green-500 hover:shadow-lg transition flex flex-col items-center">
+          <span class="text-xs font-bold text-slate-400 mb-1" data-ar="الرقم الأول" data-fr="Numéro 1">الرقم الأول</span>
+          <span class="text-2xl font-black text-slate-900 dir-ltr">0671 72 74 25</span>
+          <span class="mt-3 px-4 py-1.5 rounded-full bg-green-100 text-green-700 text-xs font-bold">WhatsApp</span>
+        </a>
+        <a href="https://wa.me/213671727429" target="_blank" class="p-6 rounded-2xl bg-white border border-slate-200 hover:border-green-500 hover:shadow-lg transition flex flex-col items-center">
+          <span class="text-xs font-bold text-slate-400 mb-1" data-ar="الرقم الثاني" data-fr="Numéro 2">الرقم الثاني</span>
+          <span class="text-2xl font-black text-slate-900 dir-ltr">0671 72 74 29</span>
+          <span class="mt-3 px-4 py-1.5 rounded-full bg-green-100 text-green-700 text-xs font-bold">WhatsApp</span>
+        </a>
       </div>
     </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-slate-950 text-white/70 py-8 text-center text-sm">
+    <p>© 2026 Souf Academÿ — <span data-ar="جميع الحقوق محفوظة" data-fr="Tous droits réservés">جميع الحقوق محفوظة</span></p>
   </footer>
 
-  <!-- 6. Floating WhatsApp Button -->
-  <a
-    id="floating-wa"
-    href="https://wa.me/213671727425"
-    target="_blank"
-    rel="noopener noreferrer"
-    class="fixed bottom-5 right-5 sm:bottom-7 sm:right-7 z-50 w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white flex items-center justify-center shadow-2xl wa-pulse transition-transform hover:scale-110"
-    aria-label="WhatsApp"
-  >
-    <i data-lucide="message-circle" class="w-7 h-7 sm:w-8 sm:h-8"></i>
+  <!-- Floating WhatsApp Button -->
+  <a href="https://wa.me/213671727425" target="_blank" class="fixed bottom-6 left-6 z-50 w-14 h-14 rounded-full bg-green-500 hover:bg-green-600 text-white flex items-center justify-center shadow-2xl btn-pulse transition" aria-label="WhatsApp">
+    <svg class="w-7 h-7 fill-current" viewBox="0 0 24 24">
+      <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"/>
+    </svg>
   </a>
 
   <script>
-    // Department Routing (Single Number Visible at a Time)
-    const departments = [
-      {
-        id: 'vocational-dept',
-        display: '0671 72 74 25',
-        raw: '213671727425',
-        ar: { tab: 'التكوين والتمهين', label: 'مصلحة التكوين المهني والتمهين' },
-        fr: { tab: 'Formation Pro', label: 'Service Formation & Apprentissage' },
-      },
-      {
-        id: 'languages-dept',
-        display: '0671 72 74 29',
-        raw: '213671727429',
-        ar: { tab: 'اللغات والدروس', label: 'مصلحة اللغات والدروس الخصوصية' },
-        fr: { tab: 'Langues & Cours', label: 'Service Langues & Cours Privés' },
-      },
-    ];
-
-    // Refined Institutional Palette Matching Souf Academÿ Logo
-    const programs = [
-      {
-        id: 'vocational',
-        deptIndex: 0,
-        themeBg: '#1E293B',       // Deep Slate Navy
-        themeDark: '#0F172A',
-        themeAccent: '#C59B4E',   // Champagne Gold
-        themeGlow: 'rgba(197, 155, 78, 0.25)',
-        icon: 'graduation-cap',
-        ar: {
-          badge: 'مؤسسة معتمدة رسمياً',
-          title: 'التكوين المهني والتمهين',
-          shortTitle: 'التكوين المهني',
-          desc: 'برامج تكوين مهني وتمهين معتمدة تؤهلك مباشرة لسوق العمل بشهادات معترف بها.',
-          tag: 'شهادات معترف بها',
-          features: ['تطبيق عملي مكثف', 'تأطير من مختصين', 'جاهزية لسوق العمل'],
-        },
-        fr: {
-          badge: 'Établissement Agréé',
-          title: 'Formation Professionnelle et Apprentissage',
-          shortTitle: 'Formation Pro',
-          desc: "Programmes de formation professionnelle et d'apprentissage agréés ouvrant les portes du marché du travail.",
-          tag: 'Diplômes Reconnus',
-          features: ['Pratique intensive', 'Encadrement expert', 'Insertion professionnelle'],
-        },
-      },
-      {
-        id: 'languages',
-        deptIndex: 1,
-        themeBg: '#1F4E46',       // Rich Forest Sage
-        themeDark: '#12302B',
-        themeAccent: '#D4B483',   // Warm Sand
-        themeGlow: 'rgba(31, 78, 70, 0.22)',
-        icon: 'languages',
-        ar: {
-          badge: 'مدرسة لغات حديثة',
-          title: 'تعليم اللغات',
-          shortTitle: 'تعليم اللغات',
-          desc: 'دورات مكثفة في اللغات الأجنبية وفق مناهج حديثة تركز على التواصل والطلاقة.',
-          tag: 'منهج تفاعلي',
-          features: ['مجموعات مصغرة', 'تركيز على المحادثة', 'تحديد مستوى دقيق'],
-        },
-        fr: {
-          badge: 'École de Langues Moderne',
-          title: 'École de Langues',
-          shortTitle: 'Langues',
-          desc: 'Cours intensifs de langues étrangères basés sur des méthodes modernes axées sur la communication.',
-          tag: 'Méthode Interactive',
-          features: ['Petits groupes', 'Focus communication', 'Test de niveau'],
-        },
-      },
-      {
-        id: 'tutoring',
-        deptIndex: 1,
-        themeBg: '#7C2D12',       // Deep Burgundy / Terracotta
-        themeDark: '#431407',
-        themeAccent: '#EAB308',   // Soft Gold
-        themeGlow: 'rgba(124, 45, 18, 0.22)',
-        icon: 'book-open-check',
-        ar: {
-          badge: 'متابعة فردية متميزة',
-          title: 'دروس خصوصية',
-          shortTitle: 'دروس خصوصية',
-          desc: 'دروس دعم وتقوية مخصصة بمتابعة فردية لضمان التفوق في الامتحانات الرسمية.',
-          tag: 'تفوق مضمون',
-          features: ['أساتذة ذوو خبرة', 'حل مواضيع رسمية', 'تقييم دوري للمستوى'],
-        },
-        fr: {
-          badge: 'Suivi Personnalisé',
-          title: 'Cours Particuliers',
-          shortTitle: 'Cours Privés',
-          desc: "Soutien scolaire et accompagnement personnalisé pour garantir l'excellence aux examens officiels.",
-          tag: 'Excellence Scolaire',
-          features: ['Professeurs qualifiés', 'Préparation examens', 'Suivi régulier'],
-        },
-      },
-    ];
-
-    const trustItems = [
-      {
-        icon: 'shield-check',
-        ar: { title: 'مؤسسة معتمدة', desc: 'برامج تكوين رسمية وفق معايير الجودة المعتمدة.' },
-        fr: { title: 'Établissement Agréé', desc: 'Des formations officielles conformes aux normes de qualité.' },
-      },
-      {
-        icon: 'layers',
-        ar: { title: 'منهج عملي حديث', desc: 'تركيز كبير على التطبيق المباشر والمهارات المطلوبة.' },
-        fr: { title: 'Programme Pratique', desc: 'Accent mis sur la pratique directe et les compétences clés.' },
-      },
-      {
-        icon: 'users',
-        ar: { title: 'أساتذة ومؤطرون خبراء', desc: 'طاقم بيداغوجي متخصص يرافقك خطوة بخطوة.' },
-        fr: { title: 'Formateurs Experts', desc: 'Une équipe pédagogique dédiée à votre réussite.' },
-      },
-      {
-        icon: 'award',
-        ar: { title: 'شهادات معترف بها', desc: 'شهادات تمنحك الثقة والأفضلية في سوق العمل.' },
-        fr: { title: 'Certificats Reconnus', desc: 'Des attestations valorisées sur le marché du travail.' },
-      },
-    ];
-
-    const i18n = {
-      ar: {
-        navSubtitle: 'التكوين المهني • اللغات • الدعم',
-        navHome: 'الرئيسية',
-        navPrograms: 'البرامج',
-        navWhy: 'لماذا نحن',
-        navContact: 'تواصل معنا',
-        navCta: 'سجّل الآن',
-        heroWa: 'سجّل الآن عبر واتساب',
-        heroExplore: 'استكشف البرامج',
-        programsEyebrow: 'مساراتنا التعليمية',
-        programsTitle: 'برامج مصممة لبناء مستقبلك',
-        programsSubtitle: 'اضغط على أي برنامج لتحديث ألوان الواجهة والتواصل مباشرة مع المصلحة المختصة.',
-        selectBtn: 'عرض المسار',
-        registerQuick: 'تسجيل سريع',
-        whyEyebrow: 'ثقة وجودة',
-        whyTitle: 'لماذا تختار Souf Academÿ؟',
-        whySubtitle: 'نجمع بين الاعتماد الرسمي والأساليب التعليمية العصرية لنضمن لك أفضل النتائج.',
-        contactEyebrow: 'ابدأ رحلتك معنا',
-        contactTitle: 'التسجيل والاستفسار السريع',
-        contactSubtitle: 'اختر المصلحة المطلوبة للتواصل مباشرة عبر الرقم المخصص لها.',
-        call: 'اتصال',
-        waShort: 'واتساب',
-        locationLabel: 'موقع المؤسسة',
-        locationName: 'Souf Academÿ — الجزائر',
-        mapsBtn: 'عرض على الخرائط',
-        formTitle: 'نموذج الاستفسار الذكي',
-        formSubtitle: 'اختر البرنامج المناسب لك وسيتحول طلبك تلقائياً إلى المصلحة المختصة عبر واتساب.',
-        labelProgram: 'البرنامج المطلوب',
-        labelName: 'الاسم الكامل (اختياري)',
-        namePlaceholder: 'أدخل اسمك هنا...',
-        labelPhone: 'رقم الهاتف (اختياري)',
-        formSubmit: 'إرسال عبر واتساب',
-        footerCopy: '© 2026 Souf Academÿ. جميع الحقوق محفوظة.',
-        waGreeting: (progTitle, name, phone) => {
-          let msg = `مرحباً Souf Academÿ، أود الاستفسار والتسجيل في: *${progTitle}*`;
-          if (name) msg += `\nالاسم: ${name}`;
-          if (phone) msg += `\nالهاتف: ${phone}`;
-          return msg;
-        },
-      },
-      fr: {
-        navSubtitle: 'Formation • Langues • Soutien',
-        navHome: 'Accueil',
-        navPrograms: 'Programmes',
-        navWhy: 'Pourquoi nous',
-        navContact: 'Contact',
-        navCta: "S'inscrire",
-        heroWa: "S'inscrire via WhatsApp",
-        heroExplore: 'Découvrir',
-        programsEyebrow: 'Nos Filières',
-        programsTitle: 'Des programmes pour votre avenir',
-        programsSubtitle: 'Cliquez sur une filière pour adapter le thème et contacter directement le service concerné.',
-        selectBtn: 'Voir ce programme',
-        registerQuick: 'Inscription rapide',
-        whyEyebrow: 'Qualité & Confiance',
-        whyTitle: 'Pourquoi choisir Souf Academÿ ?',
-        whySubtitle: "Nous associons agrément officiel et méthodes modernes pour garantir votre réussite.",
-        contactEyebrow: 'Rejoignez-nous',
-        contactTitle: 'Inscription & Contact Rapide',
-        contactSubtitle: 'Sélectionnez le service souhaité pour contacter directement le numéro dédié.',
-        call: 'Appeler',
-        waShort: 'WhatsApp',
-        locationLabel: 'Notre Localisation',
-        locationName: 'Souf Academÿ — Algérie',
-        mapsBtn: 'Voir sur Google Maps',
-        formTitle: 'Formulaire de Contact Intelligent',
-        formSubtitle: 'Choisissez un programme pour diriger automatiquement votre message WhatsApp.',
-        labelProgram: 'Programme souhaité',
-        labelName: 'Nom complet (optionnel)',
-        namePlaceholder: 'Votre nom...',
-        labelPhone: 'Numéro de téléphone (optionnel)',
-        formSubmit: 'Envoyer sur WhatsApp',
-        footerCopy: '© 2026 Souf Academÿ. Tous droits réservés.',
-        waGreeting: (progTitle, name, phone) => {
-          let msg = `Bonjour Souf Academÿ, je souhaite m'inscrire ou avoir plus d'informations sur : *${progTitle}*`;
-          if (name) msg += `\nNom : ${name}`;
-          if (phone) msg += `\nTéléphone : ${phone}`;
-          return msg;
-        },
-      },
-    };
-
     let currentLang = 'ar';
-    let currentIndex = 0;
-    let activeDeptIndex = 0;
 
-    function applyTheme(program) {
-      const root = document.documentElement;
-      root.style.setProperty('--theme-bg', program.themeBg);
-      root.style.setProperty('--theme-dark', program.themeDark);
-      root.style.setProperty('--theme-accent', program.themeAccent);
-      root.style.setProperty('--theme-glow', program.themeGlow);
-    }
-
-    function buildWhatsAppUrl(programId, name = '', phone = '') {
-      const prog = programs.find((p) => p.id === programId) || programs[currentIndex];
-      const dept = departments[prog.deptIndex];
-      const text = i18n[currentLang].waGreeting(prog[currentLang].title, name.trim(), phone.trim());
-      return `https://wa.me/${dept.raw}?text=${encodeURIComponent(text)}`;
-    }
-
-    function renderDepartmentCard() {
-      const dept = departments[activeDeptIndex];
-      const tab1 = document.getElementById('dept-tab-1');
-      const tab2 = document.getElementById('dept-tab-2');
-
-      tab1.textContent = departments[0][currentLang].tab;
-      tab2.textContent = departments[1][currentLang].tab;
-
-      const activeClasses = 'dynamic-bg theme-transition text-white shadow-sm';
-      const inactiveClasses = 'text-slate-600 hover:text-slate-900 bg-transparent';
-
-      tab1.className = `py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold transition-all cursor-pointer ${
-        activeDeptIndex === 0 ? activeClasses : inactiveClasses
-      }`;
-      tab2.className = `py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold transition-all cursor-pointer ${
-        activeDeptIndex === 1 ? activeClasses : inactiveClasses
-      }`;
-
-      document.getElementById('active-dept-label').textContent = dept[currentLang].label;
-      document.getElementById('active-phone-display').textContent = dept.display;
-      document.getElementById('active-call-link').href = `tel:+${dept.raw}`;
-      document.getElementById('active-wa-link').href = `https://wa.me/${dept.raw}`;
-    }
-
-    function setDepartment(idx) {
-      activeDeptIndex = idx;
-      renderDepartmentCard();
-      document.getElementById('floating-wa').href = `https://wa.me/${departments[activeDeptIndex].raw}`;
-    }
-
-    function renderStaticTranslations() {
-      const t = i18n[currentLang];
-      const htmlEl = document.documentElement;
-      htmlEl.lang = currentLang;
-      htmlEl.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
-
-      document.getElementById('nav-subtitle').textContent = t.navSubtitle;
-      document.getElementById('nav-home').textContent = t.navHome;
-      document.getElementById('nav-programs').textContent = t.navPrograms;
-      document.getElementById('nav-why').textContent = t.navWhy;
-      document.getElementById('nav-contact').textContent = t.navContact;
-      document.getElementById('nav-cta-text').textContent = t.navCta;
-
-      document.getElementById('hero-wa-text').textContent = t.heroWa;
-      document.getElementById('hero-explore-text').textContent = t.heroExplore;
-
-      document.getElementById('programs-eyebrow').textContent = t.programsEyebrow;
-      document.getElementById('programs-title').textContent = t.programsTitle;
-      document.getElementById('programs-subtitle').textContent = t.programsSubtitle;
-
-      document.getElementById('why-eyebrow').textContent = t.whyEyebrow;
-      document.getElementById('why-title').textContent = t.whyTitle;
-      document.getElementById('why-subtitle').textContent = t.whySubtitle;
-
-      document.getElementById('contact-eyebrow').textContent = t.contactEyebrow;
-      document.getElementById('contact-title').textContent = t.contactTitle;
-      document.getElementById('contact-subtitle').textContent = t.contactSubtitle;
-
-      document.querySelectorAll('.call-text').forEach((el) => (el.textContent = t.call));
-      document.querySelectorAll('.wa-short-text').forEach((el) => (el.textContent = t.waShort));
-
-      document.getElementById('location-label').textContent = t.locationLabel;
-      document.getElementById('location-name').textContent = t.locationName;
-      document.getElementById('maps-btn-text').textContent = t.mapsBtn;
-
-      document.getElementById('form-title').textContent = t.formTitle;
-      document.getElementById('form-subtitle').textContent = t.formSubtitle;
-      document.getElementById('label-program').textContent = t.labelProgram;
-      document.getElementById('label-name').textContent = t.labelName;
-      document.getElementById('student-name').placeholder = t.namePlaceholder;
-      document.getElementById('label-phone').textContent = t.labelPhone;
-      document.getElementById('form-submit-text').textContent = t.formSubmit;
-
-      document.getElementById('footer-copy').textContent = t.footerCopy;
-      document.getElementById('footer-home').textContent = t.navHome;
-      document.getElementById('footer-programs').textContent = t.navPrograms;
-      document.getElementById('footer-why').textContent = t.navWhy;
-      document.getElementById('footer-contact').textContent = t.navContact;
-
-      renderDepartmentCard();
-      document.getElementById('floating-wa').href = buildWhatsAppUrl(programs[currentIndex].id);
-    }
-
-    function renderHero() {
-      const prog = programs[currentIndex];
-      const data = prog[currentLang];
-      activeDeptIndex = prog.deptIndex;
-      applyTheme(prog);
-      renderDepartmentCard();
-
-      const heroContent = document.getElementById('hero-content');
-      heroContent.classList.remove('animate-slide-in');
-      void heroContent.offsetWidth;
-      heroContent.classList.add('animate-slide-in');
-
-      document.getElementById('hero-badge').textContent = data.badge;
-      document.getElementById('hero-title').textContent = data.title;
-      document.getElementById('hero-desc').textContent = data.desc;
-      document.getElementById('hero-wa-btn').href = buildWhatsAppUrl(prog.id);
-      document.getElementById('floating-wa').href = buildWhatsAppUrl(prog.id);
-
-      // Pill Tabs
-      const pillTabs = document.getElementById('pill-tabs');
-      pillTabs.innerHTML = programs
-        .map((p, idx) => {
-          const active = idx === currentIndex;
-          return `
-            <button
-              type="button"
-              onclick="setSlide(${idx})"
-              class="px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-                active
-                  ? 'bg-white text-slate-900 shadow-lg'
-                  : 'glass-dark text-white/90 hover:text-white hover:bg-white/25'
-              }"
-            >
-              ${p[currentLang].shortTitle}
-            </button>
-          `;
-        })
-        .join('');
-
-      // Interactive Switcher Cards (Hero Desktop Right Side)
-      const heroCards = document.getElementById('hero-cards');
-      heroCards.innerHTML = programs
-        .map((p, idx) => {
-          const active = idx === currentIndex;
-          const pData = p[currentLang];
-          return `
-            <button
-              type="button"
-              onclick="setSlide(${idx})"
-              class="w-full text-start p-4 rounded-2xl transition-all duration-300 cursor-pointer flex items-center gap-4 ${
-                active
-                  ? 'bg-white/95 text-slate-900 shadow-2xl scale-[1.02]'
-                  : 'glass-dark text-white hover:bg-white/20 opacity-90 hover:opacity-100'
-              }"
-            >
-              <div
-                class="w-11 h-11 rounded-xl flex items-center justify-center shrink-0 shadow-sm"
-                style="background-color: ${p.themeBg}; color: ${p.themeAccent}"
-              >
-                <i data-lucide="${p.icon}" class="w-5 h-5"></i>
-              </div>
-              <div class="min-w-0">
-                <h3 class="font-extrabold text-sm truncate">${pData.title}</h3>
-                <p class="text-xs mt-0.5 line-clamp-1 ${active ? 'text-slate-600' : 'text-white/80'}">${pData.desc}</p>
-              </div>
-            </button>
-          `;
-        })
-        .join('');
-
-      const select = document.getElementById('program-select');
-      if (select) {
-        select.value = prog.id;
+    const slides = [
+      {
+        arTitle: 'ابنِ مستقبلك المهني بثقة مع <span class="text-amber-400">Souf Academÿ</span>',
+        frTitle: 'Construisez votre avenir professionnel avec <span class="text-amber-400">Souf Academÿ</span>',
+        arDesc: 'برامج تكوين مهني معتمدة، دورات لغات عملية، ودروس دعم لجميع الأطوار بإشراف أساتذة ذوي خبرة.',
+        frDesc: 'Formations professionnelles certifiées, cours de langues pratiques et soutien scolaire pour tous les niveaux.'
+      },
+      {
+        arTitle: 'أتقن اللغات الحية بطلاقة مع <span class="text-amber-400">برامج تفاعلية</span>',
+        frTitle: 'Maîtrisez les langues vivantes avec nos <span class="text-amber-400">cours interactifs</span>',
+        arDesc: 'منهجية حديثة تركز على المحادثة والثقة بالنفس في اللغة الفرنسية والإنجليزية لمختلف المستويات.',
+        frDesc: 'Une méthode moderne axée sur la conversation et la confiance en français et en anglais.'
+      },
+      {
+        arTitle: 'تفوق في دراستك مع <span class="text-amber-400">الدروس الخصوصية</span>',
+        frTitle: 'Réussissez vos examens grâce au <span class="text-amber-400">soutien scolaire</span>',
+        arDesc: 'أفواج مصغرة ومتابعة دقيقة طوال السنة الدراسية لضمان أفضل النتائج في الامتحانات الرسمية.',
+        frDesc: 'Groupes réduits et suivi rigoureux tout au long de l’année pour garantir les meilleurs résultats.'
       }
+    ];
 
-      lucide.createIcons();
-    }
-
-    function renderBentoGrid() {
-      const t = i18n[currentLang];
-      const grid = document.getElementById('bento-grid');
-      grid.innerHTML = programs
-        .map((p, idx) => {
-          const pData = p[currentLang];
-          return `
-            <div
-              class="group editorial-card rounded-3xl p-7 flex flex-col justify-between gap-6 hover:-translate-y-1.5 transition-all duration-300 shadow-sm hover:shadow-xl cursor-pointer"
-              onclick="selectAndScroll(${idx})"
-            >
-              <div class="space-y-4">
-                <div class="flex items-center justify-between">
-                  <div
-                    class="w-14 h-14 rounded-2xl flex items-center justify-center shadow-sm"
-                    style="background-color: ${p.themeBg}; color: ${p.themeAccent}"
-                  >
-                    <i data-lucide="${p.icon}" class="w-7 h-7"></i>
-                  </div>
-                  <span class="bg-slate-100 px-3 py-1 rounded-full text-xs font-bold text-slate-700">${pData.tag}</span>
-                </div>
-
-                <h3 class="text-xl sm:text-2xl font-black text-slate-900">${pData.title}</h3>
-                <p class="text-sm text-slate-600 leading-relaxed">${pData.desc}</p>
-
-                <ul class="space-y-2 pt-2">
-                  ${pData.features
-                    .map(
-                      (f) => `
-                    <li class="flex items-center gap-2 text-xs sm:text-sm font-semibold text-slate-700">
-                      <i data-lucide="check-circle-2" class="w-4 h-4 shrink-0" style="color: ${p.themeBg}"></i>
-                      <span>${f}</span>
-                    </li>
-                  `
-                    )
-                    .join('')}
-                </ul>
-              </div>
-
-              <div class="flex items-center gap-3 pt-2">
-                <button
-                  type="button"
-                  onclick="event.stopPropagation(); selectAndScroll(${idx})"
-                  class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs sm:text-sm py-3 rounded-xl transition-all cursor-pointer"
-                >
-                  ${t.selectBtn}
-                </button>
-                <a
-                  href="${buildWhatsAppUrl(p.id)}"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onclick="event.stopPropagation();"
-                  class="flex-1 text-white font-bold text-xs sm:text-sm py-3 rounded-xl text-center transition-all hover:brightness-110"
-                  style="background-color: ${p.themeBg}"
-                >
-                  ${t.registerQuick}
-                </a>
-              </div>
-            </div>
-          `;
-        })
-        .join('');
-    }
-
-    function renderTrustGrid() {
-      const grid = document.getElementById('trust-grid');
-      grid.innerHTML = trustItems
-        .map(
-          (item) => `
-          <div class="bg-[#FAF9F6] border border-slate-200/80 rounded-2xl p-6 space-y-3 hover:shadow-md transition-all">
-            <div class="w-12 h-12 rounded-xl dynamic-bg theme-transition flex items-center justify-center shadow-sm" style="color: var(--theme-accent)">
-              <i data-lucide="${item.icon}" class="w-6 h-6"></i>
-            </div>
-            <h3 class="text-lg font-extrabold text-slate-900">${item[currentLang].title}</h3>
-            <p class="text-sm text-slate-600 leading-relaxed">${item[currentLang].desc}</p>
-          </div>
-        `
-        )
-        .join('');
-    }
-
-    function renderSelectOptions() {
-      const select = document.getElementById('program-select');
-      select.innerHTML = programs
-        .map(
-          (p) =>
-            `<option value="${p.id}" class="bg-white text-slate-900">${p[currentLang].title}</option>`
-        )
-        .join('');
-      select.value = programs[currentIndex].id;
-    }
+    let activeSlide = 0;
 
     function setSlide(index) {
-      currentIndex = (index + programs.length) % programs.length;
-      renderHero();
+      activeSlide = index;
+      const titleEl = document.getElementById('heroTitle');
+      const descEl = document.getElementById('heroDesc');
+      titleEl.innerHTML = currentLang === 'ar' ? slides[index].arTitle : slides[index].frTitle;
+      descEl.textContent = currentLang === 'ar' ? slides[index].arDesc : slides[index].frDesc;
+
+      document.querySelectorAll('.slide-btn').forEach((btn, i) => {
+        if (i === index) {
+          btn.className = 'slide-btn px-4 py-2 rounded-xl text-sm font-bold transition bg-amber-500 text-slate-950 shadow-lg';
+        } else {
+          btn.className = 'slide-btn px-4 py-2 rounded-xl text-sm font-bold transition glass text-white hover:bg-white/25';
+        }
+      });
     }
 
-    function selectAndScroll(index) {
-      setSlide(index);
-      document.getElementById('hero').scrollIntoView({ behavior: 'smooth' });
-    }
-
-    function renderAll() {
-      renderStaticTranslations();
-      renderSelectOptions();
-      renderBentoGrid();
-      renderTrustGrid();
-      renderHero();
-    }
-
-    // Event Listeners
-    document.getElementById('lang-toggle').addEventListener('click', () => {
+    function toggleLang() {
       currentLang = currentLang === 'ar' ? 'fr' : 'ar';
-      renderAll();
-    });
+      const root = document.getElementById('htmlRoot');
+      root.lang = currentLang;
+      root.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+      document.getElementById('langToggle').textContent = currentLang === 'ar' ? 'FR' : 'AR';
 
-    document.getElementById('prev-slide').addEventListener('click', () => {
-      setSlide(currentIndex - 1);
-    });
-
-    document.getElementById('next-slide').addEventListener('click', () => {
-      setSlide(currentIndex + 1);
-    });
-
-    document.getElementById('program-select').addEventListener('change', (e) => {
-      const selectedProg = programs.find((p) => p.id === e.target.value);
-      if (selectedProg) {
-        setDepartment(selectedProg.deptIndex);
-      }
-    });
-
-    document.getElementById('inquiry-form').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const progId = document.getElementById('program-select').value;
-      const name = document.getElementById('student-name').value;
-      const phone = document.getElementById('student-phone').value;
-      const url = buildWhatsAppUrl(progId, name, phone);
-      window.open(url, '_blank', 'noopener,noreferrer');
-    });
-
-    // Initial Render
-    document.addEventListener('DOMContentLoaded', () => {
-      renderAll();
-    });
+      document.querySelectorAll('[data-ar]').forEach(el => {
+        if (el.id !== 'heroTitle' && el.id !== 'heroDesc') {
+          el.textContent = el.getAttribute(`data-${currentLang}`);
+        }
+      });
+      setSlide(activeSlide);
+    }
   </script>
 </body>
 </html>
