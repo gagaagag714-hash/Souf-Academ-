@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Souf Academÿ | التكوين المهني، اللغات والدروس الخصوصية</title>
+
+  <!-- Google Fonts: Cairo (Arabic) & Plus Jakarta Sans (French) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Lucide Icons via CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            ar: ['Cairo', 'sans-serif'],
+            fr: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --theme-bg: #0f3d91;
+      --theme-accent: #3b82f6;
+      --theme-dark: #06183b;
+      --theme-glow: rgba(59, 130, 246, 0.35);
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: var(--theme-dark);
+      color: #f8fafc;
+      transition: background-color 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+      overflow-x: hidden;
+    }
+
+    html[lang="fr"] body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    /* Smooth global theme transitions */
+    .theme-transition {
+      transition:
+        background-color 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+        color 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.6s ease;
+    }
+
+    .dynamic-bg {
+      background-color: var(--theme-bg);
+    }
+
+    .dynamic-accent-bg {
+      background-color: var(--theme-accent);
+    }
+
+    .dynamic-accent-text {
+      color: var(--theme-accent);
+    }
+
+    .dynamic-glow {
+      box-shadow: 0 20px 60px -15px var(--theme-glow);
+    }
+
+    .hero-overlay {
+      background: linear-gradient(
+        135deg,
+        var(--theme-dark) 0%,
+        color-mix(in srgb, var(--theme-bg) 82%, transparent) 50%,
+        color-mix(in srgb, var(--theme-dark) 90%, transparent) 100%
+      );
+      transition: background 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Glassmorphism panels */
+    .glass {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .glass-strong {
+      background: rgba(8, 15, 30, 0.55);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    /* Slide text animation */
+    @keyframes fadeUpScale {
+      0% {
+        opacity: 0;
+        transform: translateY(18px) scale(0.985);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .animate-slide-in {
+      animation: fadeUpScale 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Subtle pulse for floating WhatsApp button */
+    @keyframes waPulse {
+      0%, 100% {
+        box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.55);
+      }
+      50% {
+        box-shadow: 0 0 0 14px rgba(34, 197, 94, 0);
+      }
+    }
+
+    .wa-pulse {
+      animation: waPulse 2.4s infinite;
+    }
+
+    /* Subtle background ambient orb */
+    .ambient-orb {
+      background: radial-gradient(circle, var(--theme-accent) 0%, transparent 70%);
+      transition: background 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-white selection:text-slate-900">
+  <!-- Ambient Background Glow -->
+  <div class="fixed inset-0 pointer-events-none overflow-hidden -z-10">
+    <div class="ambient-orb absolute -top-40 -right-40 w-[520px] h-[520px] rounded-full opacity-25 blur-3xl"></div>
+    <div class="ambient-orb absolute bottom-0 -left-40 w-[460px] h-[460px] rounded-full opacity-20 blur-3xl"></div>
+  </div>
+
+  <!-- 1. Sticky Glass Navbar -->
+  <header class="fixed top-0 inset-x-0 z-50 px-4 sm:px-6 lg:px-10 pt-3 sm:pt-4">
+    <nav class="max-w-7xl mx-auto glass-strong rounded-2xl px-4 sm:px-6 py-3 flex items-center justify-between gap-4 shadow-2xl">
+      <!-- Brand -->
+      <a href="#hero" class="flex items-center gap-3 group shrink-0">
+        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl overflow-hidden bg-white p-0.5 shadow-md ring-2 ring-white/20 group-hover:scale-105 transition-transform">
+          <img
+            src="https://i.ibb.co/QjFkz8Ly/50257039-107095320399172-3642756793907544064-n.webp"
+            alt="Souf Academÿ Logo"
+            class="w-full h-full object-cover rounded-[10px]"
+            onerror="this.src='https://placehold.co/100x100/0F3D91/FFFFFF?text=SA'"
+          />
+        </div>
+        <div class="leading-tight">
+          <span class="block text-base sm:text-lg font-extrabold tracking-tight text-white">Souf Academÿ</span>
+          <span id="nav-subtitle" class="hidden sm:block text-[11px] font-medium text-white/70"></span>
+        </div>
+      </a>
+
+      <!-- Quick Links (Desktop) -->
+      <div class="hidden lg:flex items-center gap-7 text-sm font-semibold text-white/85">
+        <a href="#hero" id="nav-home" class="hover:text-white transition-colors"></a>
+        <a href="#programs" id="nav-programs" class="hover:text-white transition-colors"></a>
+        <a href="#why-us" id="nav-why" class="hover:text-white transition-colors"></a>
+        <a href="#contact" id="nav-contact" class="hover:text-white transition-colors"></a>
+      </div>
+
+      <!-- Actions: Language Toggle + Primary CTA -->
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <button
+          id="lang-toggle"
+          type="button"
+          class="glass hover:bg-white/15 px-3 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-white flex items-center gap-1.5 transition-all cursor-pointer"
+          aria-label="Toggle Language"
+        >
+          <i data-lucide="globe" class="w-4 h-4"></i>
+          <span id="lang-label">FR | عربي</span>
+        </button>
+
+        <a
+          id="nav-cta"
+          href="#contact"
+          class="hidden sm:inline-flex items-center gap-2 dynamic-accent-bg theme-transition hover:brightness-110 text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl shadow-lg"
+        >
+          <i data-lucide="message-circle" class="w-4 h-4"></i>
+          <span id="nav-cta-text"></span>
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- 2. Full-Viewport Dynamic Hero Slider -->
+  <section id="hero" class="relative min-h-screen flex flex-col justify-between pt-28 pb-10 sm:pt-32 sm:pb-12 px-4 sm:px-6 lg:px-10 overflow-hidden">
+    <!-- Hero Background Image with Dynamic Theme Gradient Overlay -->
+    <div class="absolute inset-0 -z-20">
+      <img
+        src="https://i.ibb.co/b5Byqcvp/webp.webp"
+        alt="Souf Academÿ Campus"
+        class="w-full h-full object-cover scale-105"
+        onerror="this.style.display='none'"
+      />
+      <div class="hero-overlay absolute inset-0"></div>
+      <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-black/25"></div>
+    </div>
+
+    <div class="max-w-7xl mx-auto w-full flex-1 flex flex-col justify-center">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <!-- Main Slide Copy -->
+        <div id="hero-content" class="lg:col-span-7 space-y-6 animate-slide-in">
+          <!-- Active Category Badge -->
+          <div class="inline-flex items-center gap-2 glass px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold text-white shadow-sm">
+            <span class="w-2.5 h-2.5 rounded-full dynamic-accent-bg theme-transition animate-pulse"></span>
+            <span id="hero-badge"></span>
+          </div>
+
+          <!-- Large Bold Headline -->
+          <h1
+            id="hero-title"
+            class="text-3xl sm:text-5xl lg:text-6xl font-black leading-[1.18] tracking-tight text-white drop-shadow-sm"
+          ></h1>
+
+          <!-- One-Line Description -->
+          <p
+            id="hero-desc"
+            class="text-base sm:text-lg lg:text-xl text-white/85 font-medium max-w-2xl leading-relaxed"
+          ></p>
+
+          <!-- Action Buttons -->
+          <div class="flex flex-wrap items-center gap-3 sm:gap-4 pt-2">
+            <a
+              id="hero-wa-btn"
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center gap-2.5 bg-emerald-500 hover:bg-emerald-400 text-white font-extrabold text-sm sm:text-base px-6 sm:px-7 py-3.5 sm:py-4 rounded-2xl shadow-xl shadow-emerald-950/30 transition-all hover:-translate-y-0.5"
+            >
+              <i data-lucide="message-circle" class="w-5 h-5"></i>
+              <span id="hero-wa-text"></span>
+            </a>
+
+            <a
+              href="#programs"
+              class="inline-flex items-center justify-center gap-2 glass hover:bg-white/15 text-white font-bold text-sm sm:text-base px-6 py-3.5 sm:py-4 rounded-2xl transition-all"
+            >
+              <span id="hero-explore-text"></span>
+              <i id="hero-explore-icon" data-lucide="arrow-down" class="w-4 h-4"></i>
+            </a>
+          </div>
+
+          <!-- Prev / Next & Pill Tabs -->
+          <div class="flex flex-wrap items-center gap-3 pt-4">
+            <div class="flex items-center gap-2">
+              <button
+                id="prev-slide"
+                type="button"
+                class="glass hover:bg-white/20 w-10 h-10 rounded-xl flex items-center justify-center text-white transition-all cursor-pointer"
+                aria-label="Previous slide"
+              >
+                <i data-lucide="chevron-right" class="w-5 h-5"></i>
+              </button>
+              <button
+                id="next-slide"
+                type="button"
+                class="glass hover:bg-white/20 w-10 h-10 rounded-xl flex items-center justify-center text-white transition-all cursor-pointer"
+                aria-label="Next slide"
+              >
+                <i data-lucide="chevron-left" class="w-5 h-5"></i>
+              </button>
+            </div>
+
+            <div id="pill-tabs" class="flex flex-wrap items-center gap-2"></div>
+          </div>
+        </div>
+
+        <!-- Interactive Program Switcher Cards -->
+        <div class="lg:col-span-5 space-y-3.5">
+          <div id="hero-cards" class="space-y-3.5"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Programs Overview Grid (Bento-Style) -->
+  <section id="programs" class="py-20 sm:py-24 px-4 sm:px-6 lg:px-10">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-12 sm:mb-16 space-y-3">
+        <span id="programs-eyebrow" class="inline-block glass px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider text-white/90"></span>
+        <h2 id="programs-title" class="text-3xl sm:text-4xl font-black text-white"></h2>
+        <p id="programs-subtitle" class="text-white/75 text-base sm:text-lg"></p>
+      </div>
+
+      <div id="bento-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
+    </div>
+  </section>
+
+  <!-- 4. Why Choose Souf Academÿ -->
+  <section id="why-us" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-10">
+    <div class="max-w-7xl mx-auto glass-strong rounded-3xl p-6 sm:p-10 lg:p-14 dynamic-glow theme-transition">
+      <div class="text-center max-w-2xl mx-auto mb-12 space-y-3">
+        <span id="why-eyebrow" class="inline-block dynamic-accent-bg theme-transition px-4 py-1 rounded-full text-xs font-bold text-white"></span>
+        <h2 id="why-title" class="text-3xl sm:text-4xl font-black text-white"></h2>
+        <p id="why-subtitle" class="text-white/75 text-sm sm:text-base"></p>
+      </div>
+
+      <div id="trust-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+    </div>
+  </section>
+
+  <!-- 5. Contact & Location Section -->
+  <section id="contact" class="py-20 sm:py-24 px-4 sm:px-6 lg:px-10">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-12 space-y-3">
+        <span id="contact-eyebrow" class="inline-block glass px-4 py-1.5 rounded-full text-xs font-bold text-white/90"></span>
+        <h2 id="contact-title" class="text-3xl sm:text-4xl font-black text-white"></h2>
+        <p id="contact-subtitle" class="text-white/75 text-sm sm:text-base"></p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8">
+        <!-- Direct Numbers & Location -->
+        <div class="lg:col-span-5 space-y-5">
+          <!-- Phone 1 -->
+          <div class="glass rounded-3xl p-6 flex flex-col gap-4 hover:bg-white/10 transition-all">
+            <div class="flex items-center gap-4">
+              <div class="w-12 h-12 rounded-2xl dynamic-accent-bg theme-transition flex items-center justify-center text-white shrink-0">
+                <i data-lucide="phone" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <p id="phone-label-1" class="text-xs font-semibold text-white/70"></p>
+                <p class="text-xl font-extrabold text-white tracking-wider" dir="ltr">0671 72 74 25</p>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <a
+                href="tel:+213671727425"
+                class="glass hover:bg-white/20 rounded-xl py-2.5 text-center text-sm font-bold text-white flex items-center justify-center gap-2 transition-all"
+              >
+                <i data-lucide="phone-call" class="w-4 h-4"></i>
+                <span class="call-text"></span>
+              </a>
+              <a
+                href="https://wa.me/213671727425"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="bg-emerald-500 hover:bg-emerald-400 rounded-xl py-2.5 text-center text-sm font-bold text-white flex items-center justify-center gap-2 transition-all"
+              >
+                <i data-lucide="message-circle" class="w-4 h-4"></i>
+                <span class="wa-short-text"></span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Phone 2 -->
+          <div class="glass rounded-3xl p-6 flex flex-col gap-4 hover:bg-white/10 transition-all">
+            <div class="flex items-center gap-4">
+              <div class="w-12 h-12 rounded-2xl dynamic-accent-bg theme-transition flex items-center justify-center text-white shrink-0">
+                <i data-lucide="phone" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <p id="phone-label-2" class="text-xs font-semibold text-white/70"></p>
+                <p class="text-xl font-extrabold text-white tracking-wider" dir="ltr">0671 72 74 29</p>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <a
+                href="tel:+213671727429"
+                class="glass hover:bg-white/20 rounded-xl py-2.5 text-center text-sm font-bold text-white flex items-center justify-center gap-2 transition-all"
+              >
+                <i data-lucide="phone-call" class="w-4 h-4"></i>
+                <span class="call-text"></span>
+              </a>
+              <a
+                href="https://wa.me/213671727429"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="bg-emerald-500 hover:bg-emerald-400 rounded-xl py-2.5 text-center text-sm font-bold text-white flex items-center justify-center gap-2 transition-all"
+              >
+                <i data-lucide="message-circle" class="w-4 h-4"></i>
+                <span class="wa-short-text"></span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Google Maps Location Card -->
+          <div class="glass rounded-3xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-white/10 transition-all">
+            <div class="flex items-center gap-4">
+              <div class="w-12 h-12 rounded-2xl bg-rose-500/90 flex items-center justify-center text-white shrink-0">
+                <i data-lucide="map-pin" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <p id="location-label" class="text-xs font-semibold text-white/70"></p>
+                <p id="location-name" class="text-base font-bold text-white"></p>
+              </div>
+            </div>
+            <a
+              href="https://maps.app.goo.gl/4g24JYa9hPTxnKp96"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center gap-2 bg-white text-slate-900 hover:bg-slate-100 font-extrabold text-sm px-5 py-3 rounded-xl transition-all shrink-0"
+            >
+              <i data-lucide="navigation" class="w-4 h-4"></i>
+              <span id="maps-btn-text"></span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Smart Quick-Inquiry Card -->
+        <div class="lg:col-span-7 glass-strong rounded-3xl p-6 sm:p-8 lg:p-10 shadow-2xl">
+          <div class="mb-6 space-y-1.5">
+            <h3 id="form-title" class="text-2xl font-black text-white"></h3>
+            <p id="form-subtitle" class="text-sm text-white/75"></p>
+          </div>
+
+          <form id="inquiry-form" class="space-y-5">
+            <div>
+              <label for="program-select" id="label-program" class="block text-sm font-bold text-white/90 mb-2"></label>
+              <select
+                id="program-select"
+                class="w-full rounded-2xl bg-white/10 border border-white/20 px-4 py-3.5 text-white font-semibold focus:outline-none focus:ring-2 focus:ring-white/40 transition-all"
+              ></select>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="student-name" id="label-name" class="block text-sm font-bold text-white/90 mb-2"></label>
+                <input
+                  id="student-name"
+                  type="text"
+                  class="w-full rounded-2xl bg-white/10 border border-white/20 px-4 py-3.5 text-white placeholder-white/45 focus:outline-none focus:ring-2 focus:ring-white/40 transition-all"
+                />
+              </div>
+              <div>
+                <label for="student-phone" id="label-phone" class="block text-sm font-bold text-white/90 mb-2"></label>
+                <input
+                  id="student-phone"
+                  type="tel"
+                  dir="ltr"
+                  placeholder="06XX XX XX XX"
+                  class="w-full rounded-2xl bg-white/10 border border-white/20 px-4 py-3.5 text-white placeholder-white/45 focus:outline-none focus:ring-2 focus:ring-white/40 transition-all"
+                />
+              </div>
+            </div>
+
+            <button
+              type="submit"
+              class="w-full inline-flex items-center justify-center gap-3 bg-emerald-500 hover:bg-emerald-400 text-white font-extrabold text-base py-4 rounded-2xl shadow-xl shadow-emerald-950/40 transition-all hover:-translate-y-0.5 cursor-pointer"
+            >
+              <i data-lucide="send" class="w-5 h-5"></i>
+              <span id="form-submit-text"></span>
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Footer -->
+  <footer class="border-t border-white/10 py-10 px-4 sm:px-6 lg:px-10 bg-black/25">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl overflow-hidden bg-white p-0.5">
+          <img
+            src="https://i.ibb.co/QjFkz8Ly/50257039-107095320399172-3642756793907544064-n.webp"
+            alt="Souf Academÿ"
+            class="w-full h-full object-cover rounded-[10px]"
+            onerror="this.src='https://placehold.co/100x100/0F3D91/FFFFFF?text=SA'"
+          />
+        </div>
+        <div>
+          <p class="font-extrabold text-white">Souf Academÿ</p>
+          <p id="footer-copy" class="text-xs text-white/60"></p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-5 text-sm font-semibold text-white/75">
+        <a href="#hero" id="footer-home" class="hover:text-white transition-colors"></a>
+        <a href="#programs" id="footer-programs" class="hover:text-white transition-colors"></a>
+        <a href="#why-us" id="footer-why" class="hover:text-white transition-colors"></a>
+        <a href="#contact" id="footer-contact" class="hover:text-white transition-colors"></a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 6. Floating WhatsApp Button -->
+  <a
+    id="floating-wa"
+    href="https://wa.me/213671727425"
+    target="_blank"
+    rel="noopener noreferrer"
+    class="fixed bottom-5 right-5 sm:bottom-7 sm:right-7 z-50 w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-emerald-500 hover:bg-emerald-400 text-white flex items-center justify-center shadow-2xl wa-pulse transition-transform hover:scale-110"
+    aria-label="WhatsApp"
+  >
+    <i data-lucide="message-circle" class="w-7 h-7 sm:w-8 sm:h-8"></i>
+  </a>
+
+  <script>
+    // Bilingual Content & Theme Data
+    const programs = [
+      {
+        id: 'vocational',
+        themeBg: '#0F3D91',
+        themeDark: '#061A40',
+        themeAccent: '#3B82F6',
+        themeGlow: 'rgba(59, 130, 246, 0.45)',
+        icon: 'graduation-cap',
+        ar: {
+          badge: 'مؤسسة معتمدة رسمياً',
+          title: 'التكوين المهني والتمهين',
+          shortTitle: 'التكوين المهني',
+          desc: 'برامج تكوين مهني وتمهين معتمدة تؤهلك مباشرة لسوق العمل بشهادات معترف بها.',
+          tag: 'شهادات معترف بها',
+          features: ['تطبيق عملي مكثف', 'تأطير من مختصين', 'جاهزية لسوق العمل'],
+        },
+        fr: {
+          badge: 'Établissement Agréé',
+          title: 'Formation Professionnelle et Apprentissage',
+          shortTitle: 'Formation Pro',
+          desc: "Programmes de formation professionnelle et d'apprentissage agréés ouvrant les portes du marché du travail.",
+          tag: 'Diplômes Reconnus',
+          features: ['Pratique intensive', 'Encadrement expert', 'Insertion professionnelle'],
+        },
+      },
+      {
+        id: 'languages',
+        themeBg: '#0D7A6F',
+        themeDark: '#052E2A',
+        themeAccent: '#2DD4BF',
+        themeGlow: 'rgba(45, 212, 191, 0.40)',
+        icon: 'languages',
+        ar: {
+          badge: 'مدرسة لغات حديثة',
+          title: 'تعليم اللغات',
+          shortTitle: 'تعليم اللغات',
+          desc: 'دورات مكثفة في اللغات الأجنبية وفق مناهج حديثة تركز على التواصل والطلاقة.',
+          tag: 'منهج تفاعلي',
+          features: ['مجموعات مصغرة', 'تركيز على المحادثة', 'تحديد مستوى دقيق'],
+        },
+        fr: {
+          badge: 'École de Langues Moderne',
+          title: 'École de Langues',
+          shortTitle: 'Langues',
+          desc: 'Cours intensifs de langues étrangères basés sur des méthodes modernes axées sur la communication.',
+          tag: 'Méthode Interactive',
+          features: ['Petits groupes', 'Focus communication', 'Test de niveau'],
+        },
+      },
+      {
+        id: 'tutoring',
+        themeBg: '#B45309',
+        themeDark: '#3B1B04',
+        themeAccent: '#F59E0B',
+        themeGlow: 'rgba(245, 158, 11, 0.40)',
+        icon: 'book-open-check',
+        ar: {
+          badge: 'متابعة فردية متميزة',
+          title: 'دروس خصوصية',
+          shortTitle: 'دروس خصوصية',
+          desc: 'دروس دعم وتقوية مخصصة بمتابعة فردية لضمان التفوق في الامتحانات الرسمية.',
+          tag: 'تفوق مضمون',
+          features: ['أساتذة ذوو خبرة', 'حل مواضيع رسمية', 'تقييم دوري للمستوى'],
+        },
+        fr: {
+          badge: 'Suivi Personnalisé',
+          title: 'Cours Particuliers',
+          shortTitle: 'Cours Privés',
+          desc: "Soutien scolaire et accompagnement personnalisé pour garantir l'excellence aux examens officiels.",
+          tag: 'Excellence Scolaire',
+          features: ['Professeurs qualifiés', 'Préparation examens', 'Suivi régulier'],
+        },
+      },
+    ];
+
+    const trustItems = [
+      {
+        icon: 'shield-check',
+        ar: { title: 'مؤسسة معتمدة', desc: 'برامج تكوين رسمية وفق معايير الجودة المعتمدة.' },
+        fr: { title: 'Établissement Agréé', desc: 'Des formations officielles conformes aux normes de qualité.' },
+      },
+      {
+        icon: 'layers',
+        ar: { title: 'منهج عملي حديث', desc: 'تركيز كبير على التطبيق المباشر والمهارات المطلوبة.' },
+        fr: { title: 'Programme Pratique', desc: 'Accent mis sur la pratique directe et les compétences clés.' },
+      },
+      {
+        icon: 'users',
+        ar: { title: 'أساتذة ومؤطرون خبراء', desc: 'طاقم بيداغوجي متخصص يرافقك خطوة بخطوة.' },
+        fr: { title: 'Formateurs Experts', desc: 'Une équipe pédagogique dédiée à votre réussite.' },
+      },
+      {
+        icon: 'award',
+        ar: { title: 'شهادات معترف بها', desc: 'شهادات تمنحك الثقة والأفضلية في سوق العمل.' },
+        fr: { title: 'Certificats Reconnus', desc: 'Des attestations valorisées sur le marché du travail.' },
+      },
+    ];
+
+    const i18n = {
+      ar: {
+        navSubtitle: 'التكوين المهني • اللغات • الدعم',
+        navHome: 'الرئيسية',
+        navPrograms: 'البرامج',
+        navWhy: 'لماذا نحن',
+        navContact: 'تواصل معنا',
+        navCta: 'سجّل الآن',
+        heroWa: 'سجّل الآن عبر واتساب',
+        heroExplore: 'استكشف البرامج',
+        programsEyebrow: 'مساراتنا التعليمية',
+        programsTitle: 'برامج مصممة لبناء مستقبلك',
+        programsSubtitle: 'اضغط على أي برنامج لتغيير تجربة الصفحة والتعرف على تفاصيل التسجيل السريع.',
+        selectBtn: 'عرض المسار',
+        registerQuick: 'تسجيل سريع',
+        whyEyebrow: 'ثقة وجودة',
+        whyTitle: 'لماذا تختار Souf Academÿ؟',
+        whySubtitle: 'نجمع بين الاعتماد الرسمي والأساليب التعليمية العصرية لنضمن لك أفضل النتائج.',
+        contactEyebrow: 'ابدأ رحلتك معنا',
+        contactTitle: 'التسجيل والاستفسار السريع',
+        contactSubtitle: 'فريقنا جاهز للإجابة على جميع استفساراتك عبر الهاتف أو واتساب مباشرة.',
+        phoneLabel1: 'الرقم الأول (مكالمات / واتساب)',
+        phoneLabel2: 'الرقم الثاني (مكالمات / واتساب)',
+        call: 'اتصال',
+        waShort: 'واتساب',
+        locationLabel: 'موقع المؤسسة',
+        locationName: 'Souf Academÿ — الجزائر',
+        mapsBtn: 'عرض على الخرائط',
+        formTitle: 'نموذج الاستفسار الذكي',
+        formSubtitle: 'اختر البرنامج المناسب لك وسيتحول طلبك مباشرة إلى رسالة واتساب جاهزة.',
+        labelProgram: 'البرنامج المطلوب',
+        labelName: 'الاسم الكامل (اختياري)',
+        namePlaceholder: 'أدخل اسمك هنا...',
+        labelPhone: 'رقم الهاتف (اختياري)',
+        formSubmit: 'إرسال عبر واتساب',
+        footerCopy: '© 2026 Souf Academÿ. جميع الحقوق محفوظة.',
+        waGreeting: (progTitle, name, phone) => {
+          let msg = `مرحباً Souf Academÿ، أود الاستفسار والتسجيل في: *${progTitle}*`;
+          if (name) msg += `\nالاسم: ${name}`;
+          if (phone) msg += `\nالهاتف: ${phone}`;
+          return msg;
+        },
+      },
+      fr: {
+        navSubtitle: 'Formation • Langues • Soutien',
+        navHome: 'Accueil',
+        navPrograms: 'Programmes',
+        navWhy: 'Pourquoi nous',
+        navContact: 'Contact',
+        navCta: "S'inscrire",
+        heroWa: "S'inscrire via WhatsApp",
+        heroExplore: 'Découvrir',
+        programsEyebrow: 'Nos Filières',
+        programsTitle: 'Des programmes pour votre avenir',
+        programsSubtitle: 'Cliquez sur une filière pour changer le thème et découvrir l’inscription rapide.',
+        selectBtn: 'Voir ce programme',
+        registerQuick: 'Inscription rapide',
+        whyEyebrow: 'Qualité & Confiance',
+        whyTitle: 'Pourquoi choisir Souf Academÿ ?',
+        whySubtitle: "Nous associons agrément officiel et méthodes modernes pour garantir votre réussite.",
+        contactEyebrow: 'Rejoignez-nous',
+        contactTitle: 'Inscription & Contact Rapide',
+        contactSubtitle: 'Notre équipe est disponible par téléphone ou WhatsApp pour répondre à vos questions.',
+        phoneLabel1: 'Numéro 1 (Appel / WhatsApp)',
+        phoneLabel2: 'Numéro 2 (Appel / WhatsApp)',
+        call: 'Appeler',
+        waShort: 'WhatsApp',
+        locationLabel: 'Notre Localisation',
+        locationName: 'Souf Academÿ — Algérie',
+        mapsBtn: 'Voir sur Google Maps',
+        formTitle: 'Formulaire de Contact Intelligent',
+        formSubtitle: 'Choisissez un programme pour préparer automatiquement votre message WhatsApp.',
+        labelProgram: 'Programme souhaité',
+        labelName: 'Nom complet (optionnel)',
+        namePlaceholder: 'Votre nom...',
+        labelPhone: 'Numéro de téléphone (optionnel)',
+        formSubmit: 'Envoyer sur WhatsApp',
+        footerCopy: '© 2026 Souf Academÿ. Tous droits réservés.',
+        waGreeting: (progTitle, name, phone) => {
+          let msg = `Bonjour Souf Academÿ, je souhaite m'inscrire ou avoir plus d'informations sur : *${progTitle}*`;
+          if (name) msg += `\nNom : ${name}`;
+          if (phone) msg += `\nTéléphone : ${phone}`;
+          return msg;
+        },
+      },
+    };
+
+    let currentLang = 'ar';
+    let currentIndex = 0;
+
+    function applyTheme(program) {
+      const root = document.documentElement;
+      root.style.setProperty('--theme-bg', program.themeBg);
+      root.style.setProperty('--theme-dark', program.themeDark);
+      root.style.setProperty('--theme-accent', program.themeAccent);
+      root.style.setProperty('--theme-glow', program.themeGlow);
+    }
+
+    function buildWhatsAppUrl(programId, name = '', phone = '') {
+      const prog = programs.find((p) => p.id === programId) || programs[currentIndex];
+      const text = i18n[currentLang].waGreeting(prog[currentLang].title, name.trim(), phone.trim());
+      return `https://wa.me/213671727425?text=${encodeURIComponent(text)}`;
+    }
+
+    function renderStaticTranslations() {
+      const t = i18n[currentLang];
+      const htmlEl = document.documentElement;
+      htmlEl.lang = currentLang;
+      htmlEl.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+
+      document.getElementById('nav-subtitle').textContent = t.navSubtitle;
+      document.getElementById('nav-home').textContent = t.navHome;
+      document.getElementById('nav-programs').textContent = t.navPrograms;
+      document.getElementById('nav-why').textContent = t.navWhy;
+      document.getElementById('nav-contact').textContent = t.navContact;
+      document.getElementById('nav-cta-text').textContent = t.navCta;
+
+      document.getElementById('hero-wa-text').textContent = t.heroWa;
+      document.getElementById('hero-explore-text').textContent = t.heroExplore;
+
+      document.getElementById('programs-eyebrow').textContent = t.programsEyebrow;
+      document.getElementById('programs-title').textContent = t.programsTitle;
+      document.getElementById('programs-subtitle').textContent = t.programsSubtitle;
+
+      document.getElementById('why-eyebrow').textContent = t.whyEyebrow;
+      document.getElementById('why-title').textContent = t.whyTitle;
+      document.getElementById('why-subtitle').textContent = t.whySubtitle;
+
+      document.getElementById('contact-eyebrow').textContent = t.contactEyebrow;
+      document.getElementById('contact-title').textContent = t.contactTitle;
+      document.getElementById('contact-subtitle').textContent = t.contactSubtitle;
+
+      document.getElementById('phone-label-1').textContent = t.phoneLabel1;
+      document.getElementById('phone-label-2').textContent = t.phoneLabel2;
+      document.querySelectorAll('.call-text').forEach((el) => (el.textContent = t.call));
+      document.querySelectorAll('.wa-short-text').forEach((el) => (el.textContent = t.waShort));
+
+      document.getElementById('location-label').textContent = t.locationLabel;
+      document.getElementById('location-name').textContent = t.locationName;
+      document.getElementById('maps-btn-text').textContent = t.mapsBtn;
+
+      document.getElementById('form-title').textContent = t.formTitle;
+      document.getElementById('form-subtitle').textContent = t.formSubtitle;
+      document.getElementById('label-program').textContent = t.labelProgram;
+      document.getElementById('label-name').textContent = t.labelName;
+      document.getElementById('student-name').placeholder = t.namePlaceholder;
+      document.getElementById('label-phone').textContent = t.labelPhone;
+      document.getElementById('form-submit-text').textContent = t.formSubmit;
+
+      document.getElementById('footer-copy').textContent = t.footerCopy;
+      document.getElementById('footer-home').textContent = t.navHome;
+      document.getElementById('footer-programs').textContent = t.navPrograms;
+      document.getElementById('footer-why').textContent = t.navWhy;
+      document.getElementById('footer-contact').textContent = t.navContact;
+
+      // Update floating WhatsApp link
+      document.getElementById('floating-wa').href = buildWhatsAppUrl(programs[currentIndex].id);
+    }
+
+    function renderHero() {
+      const prog = programs[currentIndex];
+      const data = prog[currentLang];
+      applyTheme(prog);
+
+      const heroContent = document.getElementById('hero-content');
+      heroContent.classList.remove('animate-slide-in');
+      void heroContent.offsetWidth; // trigger reflow for smooth replay
+      heroContent.classList.add('animate-slide-in');
+
+      document.getElementById('hero-badge').textContent = data.badge;
+      document.getElementById('hero-title').textContent = data.title;
+      document.getElementById('hero-desc').textContent = data.desc;
+      document.getElementById('hero-wa-btn').href = buildWhatsAppUrl(prog.id);
+      document.getElementById('floating-wa').href = buildWhatsAppUrl(prog.id);
+
+      // Pill Tabs
+      const pillTabs = document.getElementById('pill-tabs');
+      pillTabs.innerHTML = programs
+        .map((p, idx) => {
+          const active = idx === currentIndex;
+          return `
+            <button
+              type="button"
+              onclick="setSlide(${idx})"
+              class="px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                active
+                  ? 'bg-white text-slate-900 shadow-lg'
+                  : 'glass text-white/80 hover:text-white hover:bg-white/15'
+              }"
+            >
+              ${p[currentLang].shortTitle}
+            </button>
+          `;
+        })
+        .join('');
+
+      // Interactive Switcher Cards (Hero Right Side)
+      const heroCards = document.getElementById('hero-cards');
+      heroCards.innerHTML = programs
+        .map((p, idx) => {
+          const active = idx === currentIndex;
+          const pData = p[currentLang];
+          return `
+            <button
+              type="button"
+              onclick="setSlide(${idx})"
+              class="w-full text-start p-4 sm:p-5 rounded-2xl transition-all duration-300 cursor-pointer flex items-start gap-4 ${
+                active
+                  ? 'bg-white/20 backdrop-blur-xl border border-white/40 shadow-2xl scale-[1.02]'
+                  : 'glass hover:bg-white/12 opacity-80 hover:opacity-100'
+              }"
+            >
+              <div
+                class="w-12 h-12 rounded-xl flex items-center justify-center text-white shrink-0 shadow-md"
+                style="background-color: ${p.themeAccent}"
+              >
+                <i data-lucide="${p.icon}" class="w-6 h-6"></i>
+              </div>
+              <div class="min-w-0">
+                <div class="flex items-center gap-2">
+                  <h3 class="font-extrabold text-white text-sm sm:text-base truncate">${pData.title}</h3>
+                </div>
+                <p class="text-xs text-white/75 mt-1 line-clamp-2">${pData.desc}</p>
+              </div>
+            </button>
+          `;
+        })
+        .join('');
+
+      // Sync dropdown select
+      const select = document.getElementById('program-select');
+      if (select) {
+        select.value = prog.id;
+      }
+
+      lucide.createIcons();
+    }
+
+    function renderBentoGrid() {
+      const t = i18n[currentLang];
+      const grid = document.getElementById('bento-grid');
+      grid.innerHTML = programs
+        .map((p, idx) => {
+          const pData = p[currentLang];
+          return `
+            <div
+              class="group glass-strong rounded-3xl p-7 flex flex-col justify-between gap-6 hover:-translate-y-1.5 transition-all duration-300 border border-white/15 hover:border-white/35 shadow-xl cursor-pointer"
+              onclick="selectAndScroll(${idx})"
+            >
+              <div class="space-y-4">
+                <div class="flex items-center justify-between">
+                  <div
+                    class="w-14 h-14 rounded-2xl flex items-center justify-center text-white shadow-lg"
+                    style="background-color: ${p.themeAccent}"
+                  >
+                    <i data-lucide="${p.icon}" class="w-7 h-7"></i>
+                  </div>
+                  <span class="glass px-3 py-1 rounded-full text-xs font-bold text-white/90">${pData.tag}</span>
+                </div>
+
+                <h3 class="text-xl sm:text-2xl font-black text-white">${pData.title}</h3>
+                <p class="text-sm text-white/75 leading-relaxed">${pData.desc}</p>
+
+                <ul class="space-y-2 pt-2">
+                  ${pData.features
+                    .map(
+                      (f) => `
+                    <li class="flex items-center gap-2 text-xs sm:text-sm font-semibold text-white/85">
+                      <i data-lucide="check-circle-2" class="w-4 h-4 shrink-0" style="color: ${p.themeAccent}"></i>
+                      <span>${f}</span>
+                    </li>
+                  `
+                    )
+                    .join('')}
+                </ul>
+              </div>
+
+              <div class="flex items-center gap-3 pt-2">
+                <button
+                  type="button"
+                  onclick="event.stopPropagation(); selectAndScroll(${idx})"
+                  class="flex-1 glass hover:bg-white/20 text-white font-bold text-xs sm:text-sm py-3 rounded-xl transition-all cursor-pointer"
+                >
+                  ${t.selectBtn}
+                </button>
+                <a
+                  href="${buildWhatsAppUrl(p.id)}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onclick="event.stopPropagation();"
+                  class="flex-1 bg-emerald-500 hover:bg-emerald-400 text-white font-bold text-xs sm:text-sm py-3 rounded-xl text-center transition-all"
+                >
+                  ${t.registerQuick}
+                </a>
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    function renderTrustGrid() {
+      const grid = document.getElementById('trust-grid');
+      grid.innerHTML = trustItems
+        .map(
+          (item) => `
+          <div class="glass rounded-2xl p-6 space-y-3 hover:bg-white/12 transition-all">
+            <div class="w-12 h-12 rounded-xl dynamic-accent-bg theme-transition flex items-center justify-center text-white shadow-md">
+              <i data-lucide="${item.icon}" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-lg font-extrabold text-white">${item[currentLang].title}</h3>
+            <p class="text-sm text-white/75 leading-relaxed">${item[currentLang].desc}</p>
+          </div>
+        `
+        )
+        .join('');
+    }
+
+    function renderSelectOptions() {
+      const select = document.getElementById('program-select');
+      select.innerHTML = programs
+        .map(
+          (p) =>
+            `<option value="${p.id}" class="bg-slate-900 text-white">${p[currentLang].title}</option>`
+        )
+        .join('');
+      select.value = programs[currentIndex].id;
+    }
+
+    function setSlide(index) {
+      currentIndex = (index + programs.length) % programs.length;
+      renderHero();
+    }
+
+    function selectAndScroll(index) {
+      setSlide(index);
+      document.getElementById('hero').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function renderAll() {
+      renderStaticTranslations();
+      renderSelectOptions();
+      renderBentoGrid();
+      renderTrustGrid();
+      renderHero();
+    }
+
+    // Event Listeners
+    document.getElementById('lang-toggle').addEventListener('click', () => {
+      currentLang = currentLang === 'ar' ? 'fr' : 'ar';
+      renderAll();
+    });
+
+    document.getElementById('prev-slide').addEventListener('click', () => {
+      setSlide(currentIndex - 1);
+    });
+
+    document.getElementById('next-slide').addEventListener('click', () => {
+      setSlide(currentIndex + 1);
+    });
+
+    document.getElementById('inquiry-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const progId = document.getElementById('program-select').value;
+      const name = document.getElementById('student-name').value;
+      const phone = document.getElementById('student-phone').value;
+      const url = buildWhatsAppUrl(progId, name, phone);
+      window.open(url, '_blank', 'noopener,noreferrer');
+    });
+
+    // Initial Render
+    document.addEventListener('DOMContentLoaded', () => {
+      renderAll();
+    });
+  </script>
+</body>
+</html>
