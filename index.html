@@ -34,17 +34,19 @@
 
   <style>
     :root {
-      --theme-bg: #0f3d91;
-      --theme-accent: #3b82f6;
-      --theme-dark: #06183b;
-      --theme-glow: rgba(59, 130, 246, 0.35);
+      --theme-bg: #1E293B;
+      --theme-accent: #C59B4E;
+      --theme-dark: #0F172A;
+      --theme-glow: rgba(197, 155, 78, 0.25);
+      --ivory: #FAF9F6;
+      --charcoal: #1E242B;
     }
 
     body {
       font-family: 'Cairo', sans-serif;
-      background-color: var(--theme-dark);
-      color: #f8fafc;
-      transition: background-color 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+      background-color: var(--ivory);
+      color: var(--charcoal);
+      transition: background-color 0.6s ease, color 0.6s ease;
       overflow-x: hidden;
     }
 
@@ -55,11 +57,11 @@
     /* Smooth global theme transitions */
     .theme-transition {
       transition:
-        background-color 0.8s cubic-bezier(0.22, 1, 0.36, 1),
-        border-color 0.8s cubic-bezier(0.22, 1, 0.36, 1),
-        color 0.8s cubic-bezier(0.22, 1, 0.36, 1),
-        box-shadow 0.8s cubic-bezier(0.22, 1, 0.36, 1),
-        opacity 0.6s ease;
+        background-color 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+        color 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.5s ease;
     }
 
     .dynamic-bg {
@@ -74,40 +76,68 @@
       color: var(--theme-accent);
     }
 
-    .dynamic-glow {
-      box-shadow: 0 20px 60px -15px var(--theme-glow);
+    .dynamic-primary-text {
+      color: var(--theme-bg);
     }
 
+    .dynamic-glow {
+      box-shadow: 0 24px 60px -20px var(--theme-glow);
+    }
+
+    /* Subtle natural vignette over the school photo — ZERO blue tint wash */
     .hero-overlay {
       background: linear-gradient(
-        135deg,
-        var(--theme-dark) 0%,
-        color-mix(in srgb, var(--theme-bg) 82%, transparent) 50%,
-        color-mix(in srgb, var(--theme-dark) 90%, transparent) 100%
+        to top,
+        rgba(15, 23, 42, 0.68) 0%,
+        rgba(15, 23, 42, 0.28) 45%,
+        rgba(15, 23, 42, 0.12) 100%
       );
-      transition: background 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @media (min-width: 1024px) {
+      html[dir="rtl"] .hero-overlay {
+        background: linear-gradient(
+          to left,
+          rgba(15, 23, 42, 0.72) 0%,
+          rgba(15, 23, 42, 0.42) 48%,
+          rgba(15, 23, 42, 0.08) 100%
+        );
+      }
+      html[dir="ltr"] .hero-overlay {
+        background: linear-gradient(
+          to right,
+          rgba(15, 23, 42, 0.72) 0%,
+          rgba(15, 23, 42, 0.42) 48%,
+          rgba(15, 23, 42, 0.08) 100%
+        );
+      }
     }
 
     /* Glassmorphism panels */
-    .glass {
-      background: rgba(255, 255, 255, 0.08);
+    .glass-nav {
+      background: rgba(250, 249, 246, 0.86);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(30, 36, 43, 0.08);
     }
 
-    .glass-strong {
-      background: rgba(8, 15, 30, 0.55);
-      backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
-      border: 1px solid rgba(255, 255, 255, 0.16);
+    .glass-dark {
+      background: rgba(15, 23, 42, 0.48);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .editorial-card {
+      background: #FFFFFF;
+      border: 1px solid rgba(30, 36, 43, 0.08);
     }
 
     /* Slide text animation */
     @keyframes fadeUpScale {
       0% {
         opacity: 0;
-        transform: translateY(18px) scale(0.985);
+        transform: translateY(16px) scale(0.99);
       }
       100% {
         opacity: 1;
@@ -116,13 +146,13 @@
     }
 
     .animate-slide-in {
-      animation: fadeUpScale 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation: fadeUpScale 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
     /* Subtle pulse for floating WhatsApp button */
     @keyframes waPulse {
       0%, 100% {
-        box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.55);
+        box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.5);
       }
       50% {
         box-shadow: 0 0 0 14px rgba(34, 197, 94, 0);
@@ -132,46 +162,34 @@
     .wa-pulse {
       animation: waPulse 2.4s infinite;
     }
-
-    /* Subtle background ambient orb */
-    .ambient-orb {
-      background: radial-gradient(circle, var(--theme-accent) 0%, transparent 70%);
-      transition: background 0.8s cubic-bezier(0.22, 1, 0.36, 1);
-    }
   </style>
 </head>
-<body class="antialiased selection:bg-white selection:text-slate-900">
-  <!-- Ambient Background Glow -->
-  <div class="fixed inset-0 pointer-events-none overflow-hidden -z-10">
-    <div class="ambient-orb absolute -top-40 -right-40 w-[520px] h-[520px] rounded-full opacity-25 blur-3xl"></div>
-    <div class="ambient-orb absolute bottom-0 -left-40 w-[460px] h-[460px] rounded-full opacity-20 blur-3xl"></div>
-  </div>
-
+<body class="antialiased selection:bg-slate-900 selection:text-white">
   <!-- 1. Sticky Glass Navbar -->
   <header class="fixed top-0 inset-x-0 z-50 px-4 sm:px-6 lg:px-10 pt-3 sm:pt-4">
-    <nav class="max-w-7xl mx-auto glass-strong rounded-2xl px-4 sm:px-6 py-3 flex items-center justify-between gap-4 shadow-2xl">
+    <nav class="max-w-7xl mx-auto glass-nav rounded-2xl px-4 sm:px-6 py-3 flex items-center justify-between gap-4 shadow-lg shadow-slate-900/5">
       <!-- Brand -->
       <a href="#hero" class="flex items-center gap-3 group shrink-0">
-        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl overflow-hidden bg-white p-0.5 shadow-md ring-2 ring-white/20 group-hover:scale-105 transition-transform">
+        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl overflow-hidden bg-white p-0.5 shadow-sm ring-1 ring-slate-900/10 group-hover:scale-105 transition-transform">
           <img
             src="https://i.ibb.co/QjFkz8Ly/50257039-107095320399172-3642756793907544064-n.webp"
             alt="Souf Academÿ Logo"
             class="w-full h-full object-cover rounded-[10px]"
-            onerror="this.src='https://placehold.co/100x100/0F3D91/FFFFFF?text=SA'"
+            onerror="this.src='https://placehold.co/100x100/1E293B/C59B4E?text=SA'"
           />
         </div>
         <div class="leading-tight">
-          <span class="block text-base sm:text-lg font-extrabold tracking-tight text-white">Souf Academÿ</span>
-          <span id="nav-subtitle" class="hidden sm:block text-[11px] font-medium text-white/70"></span>
+          <span class="block text-base sm:text-lg font-extrabold tracking-tight text-slate-900">Souf Academÿ</span>
+          <span id="nav-subtitle" class="hidden sm:block text-[11px] font-semibold text-slate-500"></span>
         </div>
       </a>
 
       <!-- Quick Links (Desktop) -->
-      <div class="hidden lg:flex items-center gap-7 text-sm font-semibold text-white/85">
-        <a href="#hero" id="nav-home" class="hover:text-white transition-colors"></a>
-        <a href="#programs" id="nav-programs" class="hover:text-white transition-colors"></a>
-        <a href="#why-us" id="nav-why" class="hover:text-white transition-colors"></a>
-        <a href="#contact" id="nav-contact" class="hover:text-white transition-colors"></a>
+      <div class="hidden lg:flex items-center gap-7 text-sm font-bold text-slate-600">
+        <a href="#hero" id="nav-home" class="hover:text-slate-900 transition-colors"></a>
+        <a href="#programs" id="nav-programs" class="hover:text-slate-900 transition-colors"></a>
+        <a href="#why-us" id="nav-why" class="hover:text-slate-900 transition-colors"></a>
+        <a href="#contact" id="nav-contact" class="hover:text-slate-900 transition-colors"></a>
       </div>
 
       <!-- Actions: Language Toggle + Primary CTA -->
@@ -179,7 +197,7 @@
         <button
           id="lang-toggle"
           type="button"
-          class="glass hover:bg-white/15 px-3 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-white flex items-center gap-1.5 transition-all cursor-pointer"
+          class="bg-slate-900/5 hover:bg-slate-900/10 border border-slate-900/10 px-3 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-800 flex items-center gap-1.5 transition-all cursor-pointer"
           aria-label="Toggle Language"
         >
           <i data-lucide="globe" class="w-4 h-4"></i>
@@ -189,7 +207,7 @@
         <a
           id="nav-cta"
           href="#contact"
-          class="hidden sm:inline-flex items-center gap-2 dynamic-accent-bg theme-transition hover:brightness-110 text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl shadow-lg"
+          class="hidden sm:inline-flex items-center gap-2 dynamic-bg theme-transition hover:brightness-110 text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl shadow-md"
         >
           <i data-lucide="message-circle" class="w-4 h-4"></i>
           <span id="nav-cta-text"></span>
@@ -198,58 +216,57 @@
     </nav>
   </header>
 
-  <!-- 2. Full-Viewport Dynamic Hero Slider -->
-  <section id="hero" class="relative min-h-screen flex flex-col justify-between pt-28 pb-10 sm:pt-32 sm:pb-12 px-4 sm:px-6 lg:px-10 overflow-hidden">
-    <!-- Hero Background Image with Dynamic Theme Gradient Overlay -->
+  <!-- 2. Full-Viewport Dynamic Hero Slider (Crisp School Image, No Blue Wash) -->
+  <section id="hero" class="relative min-h-screen flex flex-col justify-end lg:justify-center pt-28 pb-10 sm:pt-32 sm:pb-12 px-4 sm:px-6 lg:px-10 overflow-hidden">
+    <!-- Hero Background Image with Subtle Natural Vignette -->
     <div class="absolute inset-0 -z-20">
       <img
         src="https://i.ibb.co/b5Byqcvp/webp.webp"
         alt="Souf Academÿ Campus"
-        class="w-full h-full object-cover scale-105"
+        class="w-full h-full object-cover object-center"
         onerror="this.style.display='none'"
       />
       <div class="hero-overlay absolute inset-0"></div>
-      <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-black/25"></div>
     </div>
 
-    <div class="max-w-7xl mx-auto w-full flex-1 flex flex-col justify-center">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+    <div class="max-w-7xl mx-auto w-full flex-1 flex flex-col justify-end lg:justify-center">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end lg:items-center">
         <!-- Main Slide Copy -->
-        <div id="hero-content" class="lg:col-span-7 space-y-6 animate-slide-in">
+        <div id="hero-content" class="lg:col-span-7 space-y-5 sm:space-y-6 animate-slide-in">
           <!-- Active Category Badge -->
-          <div class="inline-flex items-center gap-2 glass px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold text-white shadow-sm">
-            <span class="w-2.5 h-2.5 rounded-full dynamic-accent-bg theme-transition animate-pulse"></span>
+          <div class="inline-flex items-center gap-2 glass-dark px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold text-white shadow-sm">
+            <span class="w-2.5 h-2.5 rounded-full dynamic-accent-bg theme-transition"></span>
             <span id="hero-badge"></span>
           </div>
 
           <!-- Large Bold Headline -->
           <h1
             id="hero-title"
-            class="text-3xl sm:text-5xl lg:text-6xl font-black leading-[1.18] tracking-tight text-white drop-shadow-sm"
+            class="text-3xl sm:text-5xl lg:text-6xl font-black leading-[1.16] tracking-tight text-white drop-shadow-md"
           ></h1>
 
           <!-- One-Line Description -->
           <p
             id="hero-desc"
-            class="text-base sm:text-lg lg:text-xl text-white/85 font-medium max-w-2xl leading-relaxed"
+            class="text-base sm:text-lg lg:text-xl text-white/95 font-medium max-w-2xl leading-relaxed drop-shadow"
           ></p>
 
           <!-- Action Buttons -->
-          <div class="flex flex-wrap items-center gap-3 sm:gap-4 pt-2">
+          <div class="flex flex-wrap items-center gap-3 sm:gap-4 pt-1">
             <a
               id="hero-wa-btn"
               href="#"
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex items-center justify-center gap-2.5 bg-emerald-500 hover:bg-emerald-400 text-white font-extrabold text-sm sm:text-base px-6 sm:px-7 py-3.5 sm:py-4 rounded-2xl shadow-xl shadow-emerald-950/30 transition-all hover:-translate-y-0.5"
+              class="inline-flex items-center justify-center gap-2.5 dynamic-bg theme-transition hover:brightness-110 text-white font-extrabold text-sm sm:text-base px-6 sm:px-7 py-3.5 sm:py-4 rounded-2xl shadow-xl transition-all hover:-translate-y-0.5 border border-white/15"
             >
-              <i data-lucide="message-circle" class="w-5 h-5"></i>
+              <i data-lucide="message-circle" class="w-5 h-5" style="color: var(--theme-accent)"></i>
               <span id="hero-wa-text"></span>
             </a>
 
             <a
               href="#programs"
-              class="inline-flex items-center justify-center gap-2 glass hover:bg-white/15 text-white font-bold text-sm sm:text-base px-6 py-3.5 sm:py-4 rounded-2xl transition-all"
+              class="inline-flex items-center justify-center gap-2 glass-dark hover:bg-white/20 text-white font-bold text-sm sm:text-base px-6 py-3.5 sm:py-4 rounded-2xl transition-all"
             >
               <span id="hero-explore-text"></span>
               <i id="hero-explore-icon" data-lucide="arrow-down" class="w-4 h-4"></i>
@@ -257,12 +274,12 @@
           </div>
 
           <!-- Prev / Next & Pill Tabs -->
-          <div class="flex flex-wrap items-center gap-3 pt-4">
+          <div class="flex flex-wrap items-center gap-3 pt-3">
             <div class="flex items-center gap-2">
               <button
                 id="prev-slide"
                 type="button"
-                class="glass hover:bg-white/20 w-10 h-10 rounded-xl flex items-center justify-center text-white transition-all cursor-pointer"
+                class="glass-dark hover:bg-white/25 w-10 h-10 rounded-xl flex items-center justify-center text-white transition-all cursor-pointer"
                 aria-label="Previous slide"
               >
                 <i data-lucide="chevron-right" class="w-5 h-5"></i>
@@ -270,7 +287,7 @@
               <button
                 id="next-slide"
                 type="button"
-                class="glass hover:bg-white/20 w-10 h-10 rounded-xl flex items-center justify-center text-white transition-all cursor-pointer"
+                class="glass-dark hover:bg-white/25 w-10 h-10 rounded-xl flex items-center justify-center text-white transition-all cursor-pointer"
                 aria-label="Next slide"
               >
                 <i data-lucide="chevron-left" class="w-5 h-5"></i>
@@ -281,21 +298,21 @@
           </div>
         </div>
 
-        <!-- Interactive Program Switcher Cards -->
-        <div class="lg:col-span-5 space-y-3.5">
-          <div id="hero-cards" class="space-y-3.5"></div>
+        <!-- Subtle Program Switcher Cards (Desktop) -->
+        <div class="hidden lg:block lg:col-span-5 space-y-3">
+          <div id="hero-cards" class="space-y-3"></div>
         </div>
       </div>
     </div>
   </section>
 
   <!-- 3. Programs Overview Grid (Bento-Style) -->
-  <section id="programs" class="py-20 sm:py-24 px-4 sm:px-6 lg:px-10">
+  <section id="programs" class="py-20 sm:py-24 px-4 sm:px-6 lg:px-10 bg-[#FAF9F6]">
     <div class="max-w-7xl mx-auto">
       <div class="text-center max-w-2xl mx-auto mb-12 sm:mb-16 space-y-3">
-        <span id="programs-eyebrow" class="inline-block glass px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider text-white/90"></span>
-        <h2 id="programs-title" class="text-3xl sm:text-4xl font-black text-white"></h2>
-        <p id="programs-subtitle" class="text-white/75 text-base sm:text-lg"></p>
+        <span id="programs-eyebrow" class="inline-block dynamic-bg theme-transition text-white px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider"></span>
+        <h2 id="programs-title" class="text-3xl sm:text-4xl font-black text-slate-900"></h2>
+        <p id="programs-subtitle" class="text-slate-600 text-base sm:text-lg"></p>
       </div>
 
       <div id="bento-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
@@ -303,85 +320,75 @@
   </section>
 
   <!-- 4. Why Choose Souf Academÿ -->
-  <section id="why-us" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-10">
-    <div class="max-w-7xl mx-auto glass-strong rounded-3xl p-6 sm:p-10 lg:p-14 dynamic-glow theme-transition">
+  <section id="why-us" class="py-12 sm:py-20 px-4 sm:px-6 lg:px-10 bg-[#FAF9F6]">
+    <div class="max-w-7xl mx-auto editorial-card rounded-3xl p-6 sm:p-10 lg:p-14 dynamic-glow theme-transition">
       <div class="text-center max-w-2xl mx-auto mb-12 space-y-3">
-        <span id="why-eyebrow" class="inline-block dynamic-accent-bg theme-transition px-4 py-1 rounded-full text-xs font-bold text-white"></span>
-        <h2 id="why-title" class="text-3xl sm:text-4xl font-black text-white"></h2>
-        <p id="why-subtitle" class="text-white/75 text-sm sm:text-base"></p>
+        <span id="why-eyebrow" class="inline-block dynamic-accent-bg theme-transition px-4 py-1 rounded-full text-xs font-bold text-slate-950"></span>
+        <h2 id="why-title" class="text-3xl sm:text-4xl font-black text-slate-900"></h2>
+        <p id="why-subtitle" class="text-slate-600 text-sm sm:text-base"></p>
       </div>
 
       <div id="trust-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
     </div>
   </section>
 
-  <!-- 5. Contact & Location Section -->
-  <section id="contact" class="py-20 sm:py-24 px-4 sm:px-6 lg:px-10">
+  <!-- 5. Contact & Location Section (Single-Number Smart Routing) -->
+  <section id="contact" class="py-20 sm:py-24 px-4 sm:px-6 lg:px-10 bg-[#FAF9F6]">
     <div class="max-w-7xl mx-auto">
       <div class="text-center max-w-2xl mx-auto mb-12 space-y-3">
-        <span id="contact-eyebrow" class="inline-block glass px-4 py-1.5 rounded-full text-xs font-bold text-white/90"></span>
-        <h2 id="contact-title" class="text-3xl sm:text-4xl font-black text-white"></h2>
-        <p id="contact-subtitle" class="text-white/75 text-sm sm:text-base"></p>
+        <span id="contact-eyebrow" class="inline-block bg-slate-900/5 border border-slate-900/10 px-4 py-1.5 rounded-full text-xs font-bold text-slate-700"></span>
+        <h2 id="contact-title" class="text-3xl sm:text-4xl font-black text-slate-900"></h2>
+        <p id="contact-subtitle" class="text-slate-600 text-sm sm:text-base"></p>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8">
-        <!-- Direct Numbers & Location -->
+        <!-- Smart Single-Number Department Switcher + Location -->
         <div class="lg:col-span-5 space-y-5">
-          <!-- Phone 1 -->
-          <div class="glass rounded-3xl p-6 flex flex-col gap-4 hover:bg-white/10 transition-all">
-            <div class="flex items-center gap-4">
-              <div class="w-12 h-12 rounded-2xl dynamic-accent-bg theme-transition flex items-center justify-center text-white shrink-0">
-                <i data-lucide="phone" class="w-5 h-5"></i>
-              </div>
-              <div>
-                <p id="phone-label-1" class="text-xs font-semibold text-white/70"></p>
-                <p class="text-xl font-extrabold text-white tracking-wider" dir="ltr">0671 72 74 25</p>
-              </div>
+          <!-- Single Active Number Card with Segmented Department Toggle -->
+          <div class="editorial-card rounded-3xl p-6 sm:p-7 space-y-6 shadow-sm">
+            <!-- Segmented Switcher -->
+            <div class="grid grid-cols-2 gap-1.5 bg-slate-100 p-1.5 rounded-2xl">
+              <button
+                id="dept-tab-1"
+                type="button"
+                onclick="setDepartment(0)"
+                class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold transition-all cursor-pointer"
+              ></button>
+              <button
+                id="dept-tab-2"
+                type="button"
+                onclick="setDepartment(1)"
+                class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold transition-all cursor-pointer"
+              ></button>
             </div>
-            <div class="grid grid-cols-2 gap-3">
-              <a
-                href="tel:+213671727425"
-                class="glass hover:bg-white/20 rounded-xl py-2.5 text-center text-sm font-bold text-white flex items-center justify-center gap-2 transition-all"
-              >
-                <i data-lucide="phone-call" class="w-4 h-4"></i>
-                <span class="call-text"></span>
-              </a>
-              <a
-                href="https://wa.me/213671727425"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="bg-emerald-500 hover:bg-emerald-400 rounded-xl py-2.5 text-center text-sm font-bold text-white flex items-center justify-center gap-2 transition-all"
-              >
-                <i data-lucide="message-circle" class="w-4 h-4"></i>
-                <span class="wa-short-text"></span>
-              </a>
-            </div>
-          </div>
 
-          <!-- Phone 2 -->
-          <div class="glass rounded-3xl p-6 flex flex-col gap-4 hover:bg-white/10 transition-all">
+            <!-- Active Single Number Display -->
             <div class="flex items-center gap-4">
-              <div class="w-12 h-12 rounded-2xl dynamic-accent-bg theme-transition flex items-center justify-center text-white shrink-0">
-                <i data-lucide="phone" class="w-5 h-5"></i>
+              <div class="w-14 h-14 rounded-2xl dynamic-bg theme-transition flex items-center justify-center text-white shrink-0 shadow-md">
+                <i data-lucide="phone" class="w-6 h-6" style="color: var(--theme-accent)"></i>
               </div>
-              <div>
-                <p id="phone-label-2" class="text-xs font-semibold text-white/70"></p>
-                <p class="text-xl font-extrabold text-white tracking-wider" dir="ltr">0671 72 74 29</p>
+              <div class="min-w-0">
+                <p id="active-dept-label" class="text-xs font-bold text-slate-500"></p>
+                <p id="active-phone-display" class="text-2xl font-black text-slate-900 tracking-wider mt-0.5" dir="ltr"></p>
               </div>
             </div>
+
+            <!-- Direct Actions for the Active Single Number -->
             <div class="grid grid-cols-2 gap-3">
               <a
-                href="tel:+213671727429"
-                class="glass hover:bg-white/20 rounded-xl py-2.5 text-center text-sm font-bold text-white flex items-center justify-center gap-2 transition-all"
+                id="active-call-link"
+                href="#"
+                class="bg-slate-100 hover:bg-slate-200 rounded-xl py-3 text-center text-sm font-bold text-slate-800 flex items-center justify-center gap-2 transition-all"
               >
                 <i data-lucide="phone-call" class="w-4 h-4"></i>
                 <span class="call-text"></span>
               </a>
               <a
-                href="https://wa.me/213671727429"
+                id="active-wa-link"
+                href="#"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="bg-emerald-500 hover:bg-emerald-400 rounded-xl py-2.5 text-center text-sm font-bold text-white flex items-center justify-center gap-2 transition-all"
+                class="bg-emerald-600 hover:bg-emerald-500 rounded-xl py-3 text-center text-sm font-bold text-white flex items-center justify-center gap-2 transition-all shadow-sm"
               >
                 <i data-lucide="message-circle" class="w-4 h-4"></i>
                 <span class="wa-short-text"></span>
@@ -390,21 +397,21 @@
           </div>
 
           <!-- Google Maps Location Card -->
-          <div class="glass rounded-3xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-white/10 transition-all">
+          <div class="editorial-card rounded-3xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-sm">
             <div class="flex items-center gap-4">
-              <div class="w-12 h-12 rounded-2xl bg-rose-500/90 flex items-center justify-center text-white shrink-0">
+              <div class="w-12 h-12 rounded-2xl dynamic-accent-bg theme-transition flex items-center justify-center text-slate-950 shrink-0">
                 <i data-lucide="map-pin" class="w-5 h-5"></i>
               </div>
               <div>
-                <p id="location-label" class="text-xs font-semibold text-white/70"></p>
-                <p id="location-name" class="text-base font-bold text-white"></p>
+                <p id="location-label" class="text-xs font-bold text-slate-500"></p>
+                <p id="location-name" class="text-base font-extrabold text-slate-900"></p>
               </div>
             </div>
             <a
               href="https://maps.app.goo.gl/4g24JYa9hPTxnKp96"
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex items-center justify-center gap-2 bg-white text-slate-900 hover:bg-slate-100 font-extrabold text-sm px-5 py-3 rounded-xl transition-all shrink-0"
+              class="inline-flex items-center justify-center gap-2 dynamic-bg theme-transition text-white hover:brightness-110 font-extrabold text-sm px-5 py-3 rounded-xl transition-all shrink-0 shadow-sm"
             >
               <i data-lucide="navigation" class="w-4 h-4"></i>
               <span id="maps-btn-text"></span>
@@ -413,47 +420,47 @@
         </div>
 
         <!-- Smart Quick-Inquiry Card -->
-        <div class="lg:col-span-7 glass-strong rounded-3xl p-6 sm:p-8 lg:p-10 shadow-2xl">
+        <div class="lg:col-span-7 editorial-card rounded-3xl p-6 sm:p-8 lg:p-10 shadow-sm">
           <div class="mb-6 space-y-1.5">
-            <h3 id="form-title" class="text-2xl font-black text-white"></h3>
-            <p id="form-subtitle" class="text-sm text-white/75"></p>
+            <h3 id="form-title" class="text-2xl font-black text-slate-900"></h3>
+            <p id="form-subtitle" class="text-sm text-slate-600"></p>
           </div>
 
           <form id="inquiry-form" class="space-y-5">
             <div>
-              <label for="program-select" id="label-program" class="block text-sm font-bold text-white/90 mb-2"></label>
+              <label for="program-select" id="label-program" class="block text-sm font-bold text-slate-800 mb-2"></label>
               <select
                 id="program-select"
-                class="w-full rounded-2xl bg-white/10 border border-white/20 px-4 py-3.5 text-white font-semibold focus:outline-none focus:ring-2 focus:ring-white/40 transition-all"
+                class="w-full rounded-2xl bg-slate-50 border border-slate-200 px-4 py-3.5 text-slate-900 font-semibold focus:outline-none focus:ring-2 focus:ring-slate-900/20 transition-all"
               ></select>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label for="student-name" id="label-name" class="block text-sm font-bold text-white/90 mb-2"></label>
+                <label for="student-name" id="label-name" class="block text-sm font-bold text-slate-800 mb-2"></label>
                 <input
                   id="student-name"
                   type="text"
-                  class="w-full rounded-2xl bg-white/10 border border-white/20 px-4 py-3.5 text-white placeholder-white/45 focus:outline-none focus:ring-2 focus:ring-white/40 transition-all"
+                  class="w-full rounded-2xl bg-slate-50 border border-slate-200 px-4 py-3.5 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-slate-900/20 transition-all"
                 />
               </div>
               <div>
-                <label for="student-phone" id="label-phone" class="block text-sm font-bold text-white/90 mb-2"></label>
+                <label for="student-phone" id="label-phone" class="block text-sm font-bold text-slate-800 mb-2"></label>
                 <input
                   id="student-phone"
                   type="tel"
                   dir="ltr"
                   placeholder="06XX XX XX XX"
-                  class="w-full rounded-2xl bg-white/10 border border-white/20 px-4 py-3.5 text-white placeholder-white/45 focus:outline-none focus:ring-2 focus:ring-white/40 transition-all"
+                  class="w-full rounded-2xl bg-slate-50 border border-slate-200 px-4 py-3.5 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-slate-900/20 transition-all"
                 />
               </div>
             </div>
 
             <button
               type="submit"
-              class="w-full inline-flex items-center justify-center gap-3 bg-emerald-500 hover:bg-emerald-400 text-white font-extrabold text-base py-4 rounded-2xl shadow-xl shadow-emerald-950/40 transition-all hover:-translate-y-0.5 cursor-pointer"
+              class="w-full inline-flex items-center justify-center gap-3 dynamic-bg theme-transition hover:brightness-110 text-white font-extrabold text-base py-4 rounded-2xl shadow-lg transition-all hover:-translate-y-0.5 cursor-pointer"
             >
-              <i data-lucide="send" class="w-5 h-5"></i>
+              <i data-lucide="send" class="w-5 h-5" style="color: var(--theme-accent)"></i>
               <span id="form-submit-text"></span>
             </button>
           </form>
@@ -463,28 +470,28 @@
   </section>
 
   <!-- 7. Footer -->
-  <footer class="border-t border-white/10 py-10 px-4 sm:px-6 lg:px-10 bg-black/25">
+  <footer class="border-t border-slate-200 py-10 px-4 sm:px-6 lg:px-10 bg-white">
     <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6">
       <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-xl overflow-hidden bg-white p-0.5">
+        <div class="w-10 h-10 rounded-xl overflow-hidden bg-white p-0.5 ring-1 ring-slate-200">
           <img
             src="https://i.ibb.co/QjFkz8Ly/50257039-107095320399172-3642756793907544064-n.webp"
             alt="Souf Academÿ"
             class="w-full h-full object-cover rounded-[10px]"
-            onerror="this.src='https://placehold.co/100x100/0F3D91/FFFFFF?text=SA'"
+            onerror="this.src='https://placehold.co/100x100/1E293B/C59B4E?text=SA'"
           />
         </div>
         <div>
-          <p class="font-extrabold text-white">Souf Academÿ</p>
-          <p id="footer-copy" class="text-xs text-white/60"></p>
+          <p class="font-extrabold text-slate-900">Souf Academÿ</p>
+          <p id="footer-copy" class="text-xs text-slate-500"></p>
         </div>
       </div>
 
-      <div class="flex flex-wrap items-center justify-center gap-5 text-sm font-semibold text-white/75">
-        <a href="#hero" id="footer-home" class="hover:text-white transition-colors"></a>
-        <a href="#programs" id="footer-programs" class="hover:text-white transition-colors"></a>
-        <a href="#why-us" id="footer-why" class="hover:text-white transition-colors"></a>
-        <a href="#contact" id="footer-contact" class="hover:text-white transition-colors"></a>
+      <div class="flex flex-wrap items-center justify-center gap-5 text-sm font-semibold text-slate-600">
+        <a href="#hero" id="footer-home" class="hover:text-slate-900 transition-colors"></a>
+        <a href="#programs" id="footer-programs" class="hover:text-slate-900 transition-colors"></a>
+        <a href="#why-us" id="footer-why" class="hover:text-slate-900 transition-colors"></a>
+        <a href="#contact" id="footer-contact" class="hover:text-slate-900 transition-colors"></a>
       </div>
     </div>
   </footer>
@@ -495,21 +502,40 @@
     href="https://wa.me/213671727425"
     target="_blank"
     rel="noopener noreferrer"
-    class="fixed bottom-5 right-5 sm:bottom-7 sm:right-7 z-50 w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-emerald-500 hover:bg-emerald-400 text-white flex items-center justify-center shadow-2xl wa-pulse transition-transform hover:scale-110"
+    class="fixed bottom-5 right-5 sm:bottom-7 sm:right-7 z-50 w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white flex items-center justify-center shadow-2xl wa-pulse transition-transform hover:scale-110"
     aria-label="WhatsApp"
   >
     <i data-lucide="message-circle" class="w-7 h-7 sm:w-8 sm:h-8"></i>
   </a>
 
   <script>
-    // Bilingual Content & Theme Data
+    // Department Routing (Single Number Visible at a Time)
+    const departments = [
+      {
+        id: 'vocational-dept',
+        display: '0671 72 74 25',
+        raw: '213671727425',
+        ar: { tab: 'التكوين والتمهين', label: 'مصلحة التكوين المهني والتمهين' },
+        fr: { tab: 'Formation Pro', label: 'Service Formation & Apprentissage' },
+      },
+      {
+        id: 'languages-dept',
+        display: '0671 72 74 29',
+        raw: '213671727429',
+        ar: { tab: 'اللغات والدروس', label: 'مصلحة اللغات والدروس الخصوصية' },
+        fr: { tab: 'Langues & Cours', label: 'Service Langues & Cours Privés' },
+      },
+    ];
+
+    // Refined Institutional Palette Matching Souf Academÿ Logo
     const programs = [
       {
         id: 'vocational',
-        themeBg: '#0F3D91',
-        themeDark: '#061A40',
-        themeAccent: '#3B82F6',
-        themeGlow: 'rgba(59, 130, 246, 0.45)',
+        deptIndex: 0,
+        themeBg: '#1E293B',       // Deep Slate Navy
+        themeDark: '#0F172A',
+        themeAccent: '#C59B4E',   // Champagne Gold
+        themeGlow: 'rgba(197, 155, 78, 0.25)',
         icon: 'graduation-cap',
         ar: {
           badge: 'مؤسسة معتمدة رسمياً',
@@ -530,10 +556,11 @@
       },
       {
         id: 'languages',
-        themeBg: '#0D7A6F',
-        themeDark: '#052E2A',
-        themeAccent: '#2DD4BF',
-        themeGlow: 'rgba(45, 212, 191, 0.40)',
+        deptIndex: 1,
+        themeBg: '#1F4E46',       // Rich Forest Sage
+        themeDark: '#12302B',
+        themeAccent: '#D4B483',   // Warm Sand
+        themeGlow: 'rgba(31, 78, 70, 0.22)',
         icon: 'languages',
         ar: {
           badge: 'مدرسة لغات حديثة',
@@ -554,10 +581,11 @@
       },
       {
         id: 'tutoring',
-        themeBg: '#B45309',
-        themeDark: '#3B1B04',
-        themeAccent: '#F59E0B',
-        themeGlow: 'rgba(245, 158, 11, 0.40)',
+        deptIndex: 1,
+        themeBg: '#7C2D12',       // Deep Burgundy / Terracotta
+        themeDark: '#431407',
+        themeAccent: '#EAB308',   // Soft Gold
+        themeGlow: 'rgba(124, 45, 18, 0.22)',
         icon: 'book-open-check',
         ar: {
           badge: 'متابعة فردية متميزة',
@@ -613,7 +641,7 @@
         heroExplore: 'استكشف البرامج',
         programsEyebrow: 'مساراتنا التعليمية',
         programsTitle: 'برامج مصممة لبناء مستقبلك',
-        programsSubtitle: 'اضغط على أي برنامج لتغيير تجربة الصفحة والتعرف على تفاصيل التسجيل السريع.',
+        programsSubtitle: 'اضغط على أي برنامج لتحديث ألوان الواجهة والتواصل مباشرة مع المصلحة المختصة.',
         selectBtn: 'عرض المسار',
         registerQuick: 'تسجيل سريع',
         whyEyebrow: 'ثقة وجودة',
@@ -621,16 +649,14 @@
         whySubtitle: 'نجمع بين الاعتماد الرسمي والأساليب التعليمية العصرية لنضمن لك أفضل النتائج.',
         contactEyebrow: 'ابدأ رحلتك معنا',
         contactTitle: 'التسجيل والاستفسار السريع',
-        contactSubtitle: 'فريقنا جاهز للإجابة على جميع استفساراتك عبر الهاتف أو واتساب مباشرة.',
-        phoneLabel1: 'الرقم الأول (مكالمات / واتساب)',
-        phoneLabel2: 'الرقم الثاني (مكالمات / واتساب)',
+        contactSubtitle: 'اختر المصلحة المطلوبة للتواصل مباشرة عبر الرقم المخصص لها.',
         call: 'اتصال',
         waShort: 'واتساب',
         locationLabel: 'موقع المؤسسة',
         locationName: 'Souf Academÿ — الجزائر',
         mapsBtn: 'عرض على الخرائط',
         formTitle: 'نموذج الاستفسار الذكي',
-        formSubtitle: 'اختر البرنامج المناسب لك وسيتحول طلبك مباشرة إلى رسالة واتساب جاهزة.',
+        formSubtitle: 'اختر البرنامج المناسب لك وسيتحول طلبك تلقائياً إلى المصلحة المختصة عبر واتساب.',
         labelProgram: 'البرنامج المطلوب',
         labelName: 'الاسم الكامل (اختياري)',
         namePlaceholder: 'أدخل اسمك هنا...',
@@ -655,7 +681,7 @@
         heroExplore: 'Découvrir',
         programsEyebrow: 'Nos Filières',
         programsTitle: 'Des programmes pour votre avenir',
-        programsSubtitle: 'Cliquez sur une filière pour changer le thème et découvrir l’inscription rapide.',
+        programsSubtitle: 'Cliquez sur une filière pour adapter le thème et contacter directement le service concerné.',
         selectBtn: 'Voir ce programme',
         registerQuick: 'Inscription rapide',
         whyEyebrow: 'Qualité & Confiance',
@@ -663,16 +689,14 @@
         whySubtitle: "Nous associons agrément officiel et méthodes modernes pour garantir votre réussite.",
         contactEyebrow: 'Rejoignez-nous',
         contactTitle: 'Inscription & Contact Rapide',
-        contactSubtitle: 'Notre équipe est disponible par téléphone ou WhatsApp pour répondre à vos questions.',
-        phoneLabel1: 'Numéro 1 (Appel / WhatsApp)',
-        phoneLabel2: 'Numéro 2 (Appel / WhatsApp)',
+        contactSubtitle: 'Sélectionnez le service souhaité pour contacter directement le numéro dédié.',
         call: 'Appeler',
         waShort: 'WhatsApp',
         locationLabel: 'Notre Localisation',
         locationName: 'Souf Academÿ — Algérie',
         mapsBtn: 'Voir sur Google Maps',
         formTitle: 'Formulaire de Contact Intelligent',
-        formSubtitle: 'Choisissez un programme pour préparer automatiquement votre message WhatsApp.',
+        formSubtitle: 'Choisissez un programme pour diriger automatiquement votre message WhatsApp.',
         labelProgram: 'Programme souhaité',
         labelName: 'Nom complet (optionnel)',
         namePlaceholder: 'Votre nom...',
@@ -690,6 +714,7 @@
 
     let currentLang = 'ar';
     let currentIndex = 0;
+    let activeDeptIndex = 0;
 
     function applyTheme(program) {
       const root = document.documentElement;
@@ -701,8 +726,39 @@
 
     function buildWhatsAppUrl(programId, name = '', phone = '') {
       const prog = programs.find((p) => p.id === programId) || programs[currentIndex];
+      const dept = departments[prog.deptIndex];
       const text = i18n[currentLang].waGreeting(prog[currentLang].title, name.trim(), phone.trim());
-      return `https://wa.me/213671727425?text=${encodeURIComponent(text)}`;
+      return `https://wa.me/${dept.raw}?text=${encodeURIComponent(text)}`;
+    }
+
+    function renderDepartmentCard() {
+      const dept = departments[activeDeptIndex];
+      const tab1 = document.getElementById('dept-tab-1');
+      const tab2 = document.getElementById('dept-tab-2');
+
+      tab1.textContent = departments[0][currentLang].tab;
+      tab2.textContent = departments[1][currentLang].tab;
+
+      const activeClasses = 'dynamic-bg theme-transition text-white shadow-sm';
+      const inactiveClasses = 'text-slate-600 hover:text-slate-900 bg-transparent';
+
+      tab1.className = `py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold transition-all cursor-pointer ${
+        activeDeptIndex === 0 ? activeClasses : inactiveClasses
+      }`;
+      tab2.className = `py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold transition-all cursor-pointer ${
+        activeDeptIndex === 1 ? activeClasses : inactiveClasses
+      }`;
+
+      document.getElementById('active-dept-label').textContent = dept[currentLang].label;
+      document.getElementById('active-phone-display').textContent = dept.display;
+      document.getElementById('active-call-link').href = `tel:+${dept.raw}`;
+      document.getElementById('active-wa-link').href = `https://wa.me/${dept.raw}`;
+    }
+
+    function setDepartment(idx) {
+      activeDeptIndex = idx;
+      renderDepartmentCard();
+      document.getElementById('floating-wa').href = `https://wa.me/${departments[activeDeptIndex].raw}`;
     }
 
     function renderStaticTranslations() {
@@ -733,8 +789,6 @@
       document.getElementById('contact-title').textContent = t.contactTitle;
       document.getElementById('contact-subtitle').textContent = t.contactSubtitle;
 
-      document.getElementById('phone-label-1').textContent = t.phoneLabel1;
-      document.getElementById('phone-label-2').textContent = t.phoneLabel2;
       document.querySelectorAll('.call-text').forEach((el) => (el.textContent = t.call));
       document.querySelectorAll('.wa-short-text').forEach((el) => (el.textContent = t.waShort));
 
@@ -756,18 +810,20 @@
       document.getElementById('footer-why').textContent = t.navWhy;
       document.getElementById('footer-contact').textContent = t.navContact;
 
-      // Update floating WhatsApp link
+      renderDepartmentCard();
       document.getElementById('floating-wa').href = buildWhatsAppUrl(programs[currentIndex].id);
     }
 
     function renderHero() {
       const prog = programs[currentIndex];
       const data = prog[currentLang];
+      activeDeptIndex = prog.deptIndex;
       applyTheme(prog);
+      renderDepartmentCard();
 
       const heroContent = document.getElementById('hero-content');
       heroContent.classList.remove('animate-slide-in');
-      void heroContent.offsetWidth; // trigger reflow for smooth replay
+      void heroContent.offsetWidth;
       heroContent.classList.add('animate-slide-in');
 
       document.getElementById('hero-badge').textContent = data.badge;
@@ -788,7 +844,7 @@
               class="px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                 active
                   ? 'bg-white text-slate-900 shadow-lg'
-                  : 'glass text-white/80 hover:text-white hover:bg-white/15'
+                  : 'glass-dark text-white/90 hover:text-white hover:bg-white/25'
               }"
             >
               ${p[currentLang].shortTitle}
@@ -797,7 +853,7 @@
         })
         .join('');
 
-      // Interactive Switcher Cards (Hero Right Side)
+      // Interactive Switcher Cards (Hero Desktop Right Side)
       const heroCards = document.getElementById('hero-cards');
       heroCards.innerHTML = programs
         .map((p, idx) => {
@@ -807,30 +863,27 @@
             <button
               type="button"
               onclick="setSlide(${idx})"
-              class="w-full text-start p-4 sm:p-5 rounded-2xl transition-all duration-300 cursor-pointer flex items-start gap-4 ${
+              class="w-full text-start p-4 rounded-2xl transition-all duration-300 cursor-pointer flex items-center gap-4 ${
                 active
-                  ? 'bg-white/20 backdrop-blur-xl border border-white/40 shadow-2xl scale-[1.02]'
-                  : 'glass hover:bg-white/12 opacity-80 hover:opacity-100'
+                  ? 'bg-white/95 text-slate-900 shadow-2xl scale-[1.02]'
+                  : 'glass-dark text-white hover:bg-white/20 opacity-90 hover:opacity-100'
               }"
             >
               <div
-                class="w-12 h-12 rounded-xl flex items-center justify-center text-white shrink-0 shadow-md"
-                style="background-color: ${p.themeAccent}"
+                class="w-11 h-11 rounded-xl flex items-center justify-center shrink-0 shadow-sm"
+                style="background-color: ${p.themeBg}; color: ${p.themeAccent}"
               >
-                <i data-lucide="${p.icon}" class="w-6 h-6"></i>
+                <i data-lucide="${p.icon}" class="w-5 h-5"></i>
               </div>
               <div class="min-w-0">
-                <div class="flex items-center gap-2">
-                  <h3 class="font-extrabold text-white text-sm sm:text-base truncate">${pData.title}</h3>
-                </div>
-                <p class="text-xs text-white/75 mt-1 line-clamp-2">${pData.desc}</p>
+                <h3 class="font-extrabold text-sm truncate">${pData.title}</h3>
+                <p class="text-xs mt-0.5 line-clamp-1 ${active ? 'text-slate-600' : 'text-white/80'}">${pData.desc}</p>
               </div>
             </button>
           `;
         })
         .join('');
 
-      // Sync dropdown select
       const select = document.getElementById('program-select');
       if (select) {
         select.value = prog.id;
@@ -847,29 +900,29 @@
           const pData = p[currentLang];
           return `
             <div
-              class="group glass-strong rounded-3xl p-7 flex flex-col justify-between gap-6 hover:-translate-y-1.5 transition-all duration-300 border border-white/15 hover:border-white/35 shadow-xl cursor-pointer"
+              class="group editorial-card rounded-3xl p-7 flex flex-col justify-between gap-6 hover:-translate-y-1.5 transition-all duration-300 shadow-sm hover:shadow-xl cursor-pointer"
               onclick="selectAndScroll(${idx})"
             >
               <div class="space-y-4">
                 <div class="flex items-center justify-between">
                   <div
-                    class="w-14 h-14 rounded-2xl flex items-center justify-center text-white shadow-lg"
-                    style="background-color: ${p.themeAccent}"
+                    class="w-14 h-14 rounded-2xl flex items-center justify-center shadow-sm"
+                    style="background-color: ${p.themeBg}; color: ${p.themeAccent}"
                   >
                     <i data-lucide="${p.icon}" class="w-7 h-7"></i>
                   </div>
-                  <span class="glass px-3 py-1 rounded-full text-xs font-bold text-white/90">${pData.tag}</span>
+                  <span class="bg-slate-100 px-3 py-1 rounded-full text-xs font-bold text-slate-700">${pData.tag}</span>
                 </div>
 
-                <h3 class="text-xl sm:text-2xl font-black text-white">${pData.title}</h3>
-                <p class="text-sm text-white/75 leading-relaxed">${pData.desc}</p>
+                <h3 class="text-xl sm:text-2xl font-black text-slate-900">${pData.title}</h3>
+                <p class="text-sm text-slate-600 leading-relaxed">${pData.desc}</p>
 
                 <ul class="space-y-2 pt-2">
                   ${pData.features
                     .map(
                       (f) => `
-                    <li class="flex items-center gap-2 text-xs sm:text-sm font-semibold text-white/85">
-                      <i data-lucide="check-circle-2" class="w-4 h-4 shrink-0" style="color: ${p.themeAccent}"></i>
+                    <li class="flex items-center gap-2 text-xs sm:text-sm font-semibold text-slate-700">
+                      <i data-lucide="check-circle-2" class="w-4 h-4 shrink-0" style="color: ${p.themeBg}"></i>
                       <span>${f}</span>
                     </li>
                   `
@@ -882,7 +935,7 @@
                 <button
                   type="button"
                   onclick="event.stopPropagation(); selectAndScroll(${idx})"
-                  class="flex-1 glass hover:bg-white/20 text-white font-bold text-xs sm:text-sm py-3 rounded-xl transition-all cursor-pointer"
+                  class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs sm:text-sm py-3 rounded-xl transition-all cursor-pointer"
                 >
                   ${t.selectBtn}
                 </button>
@@ -891,7 +944,8 @@
                   target="_blank"
                   rel="noopener noreferrer"
                   onclick="event.stopPropagation();"
-                  class="flex-1 bg-emerald-500 hover:bg-emerald-400 text-white font-bold text-xs sm:text-sm py-3 rounded-xl text-center transition-all"
+                  class="flex-1 text-white font-bold text-xs sm:text-sm py-3 rounded-xl text-center transition-all hover:brightness-110"
+                  style="background-color: ${p.themeBg}"
                 >
                   ${t.registerQuick}
                 </a>
@@ -907,12 +961,12 @@
       grid.innerHTML = trustItems
         .map(
           (item) => `
-          <div class="glass rounded-2xl p-6 space-y-3 hover:bg-white/12 transition-all">
-            <div class="w-12 h-12 rounded-xl dynamic-accent-bg theme-transition flex items-center justify-center text-white shadow-md">
+          <div class="bg-[#FAF9F6] border border-slate-200/80 rounded-2xl p-6 space-y-3 hover:shadow-md transition-all">
+            <div class="w-12 h-12 rounded-xl dynamic-bg theme-transition flex items-center justify-center shadow-sm" style="color: var(--theme-accent)">
               <i data-lucide="${item.icon}" class="w-6 h-6"></i>
             </div>
-            <h3 class="text-lg font-extrabold text-white">${item[currentLang].title}</h3>
-            <p class="text-sm text-white/75 leading-relaxed">${item[currentLang].desc}</p>
+            <h3 class="text-lg font-extrabold text-slate-900">${item[currentLang].title}</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">${item[currentLang].desc}</p>
           </div>
         `
         )
@@ -924,7 +978,7 @@
       select.innerHTML = programs
         .map(
           (p) =>
-            `<option value="${p.id}" class="bg-slate-900 text-white">${p[currentLang].title}</option>`
+            `<option value="${p.id}" class="bg-white text-slate-900">${p[currentLang].title}</option>`
         )
         .join('');
       select.value = programs[currentIndex].id;
@@ -960,6 +1014,13 @@
 
     document.getElementById('next-slide').addEventListener('click', () => {
       setSlide(currentIndex + 1);
+    });
+
+    document.getElementById('program-select').addEventListener('change', (e) => {
+      const selectedProg = programs.find((p) => p.id === e.target.value);
+      if (selectedProg) {
+        setDepartment(selectedProg.deptIndex);
+      }
     });
 
     document.getElementById('inquiry-form').addEventListener('submit', (e) => {
