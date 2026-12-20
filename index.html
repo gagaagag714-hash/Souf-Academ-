@@ -11,7 +11,7 @@
     :root {
       --primary: #d97706;
       --primary-dark: #b45309;
-      --accent: #0f172a;
+      --hero-bg: #eef2f6;
     }
     body {
       font-family: 'Cairo', 'Poppins', sans-serif;
@@ -19,17 +19,34 @@
       background-color: #f8fafc;
       color: #0f172a;
     }
-    .glass {
-      background: rgba(255, 255, 255, 0.12);
+    .glass-light {
+      background: rgba(255, 255, 255, 0.72);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.22);
+      border: 1px solid rgba(15, 23, 42, 0.08);
     }
     .glass-dark {
       background: rgba(15, 23, 42, 0.65);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+    /* تذويب حواف الفيديو الأربعة بسلاسة داخل لون الخلفية */
+    .seamless-video {
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 12%, black 85%, transparent 100%);
+      mask-image: linear-gradient(to bottom, transparent 0%, black 12%, black 85%, transparent 100%);
+    }
+    @media (min-width: 768px) {
+      .seamless-video {
+        -webkit-mask-image: radial-gradient(ellipse 92% 90% at 50% 50%, black 60%, transparent 100%);
+        mask-image: radial-gradient(ellipse 92% 90% at 50% 50%, black 60%, transparent 100%);
+      }
+      .about-desktop-bg {
+        background-image: url('https://i.ibb.co/b5Byqcvp/webp.webp');
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+      }
     }
     .btn-pulse {
       animation: pulse-ring 2s infinite;
@@ -42,87 +59,81 @@
     .fade-slide {
       transition: all 0.5s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    /* خلفية الصورة على الحاسوب فقط */
-    @media (min-width: 768px) {
-      .about-desktop-bg {
-        background-image: url('https://i.ibb.co/b5Byqcvp/webp.webp');
-        background-size: cover;
-        background-position: center;
-        background-attachment: fixed;
-      }
-    }
   </style>
 </head>
 <body class="overflow-x-hidden">
 
   <!-- Navbar -->
-  <header class="fixed top-0 inset-x-0 z-50 transition-all duration-300 bg-slate-950/75 backdrop-blur-md border-b border-white/10">
+  <header class="fixed top-0 inset-x-0 z-50 transition-all duration-300 bg-white/80 backdrop-blur-md border-b border-slate-200/70">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-      <a href="#hero" class="flex items-center gap-3 text-white font-extrabold text-xl tracking-wide">
-        <img src="https://i.ibb.co/QjFkz8Ly/50257039-107095320399172-3642756793907544064-n.webp" alt="Souf Academÿ Logo" class="w-11 h-11 rounded-xl object-cover shadow-lg border border-white/20 bg-white" />
-        <span>Souf <span class="text-amber-400">Academÿ</span></span>
+      <a href="#hero" class="flex items-center gap-3 text-slate-900 font-extrabold text-xl tracking-wide">
+        <img src="https://i.ibb.co/QjFkz8Ly/50257039-107095320399172-3642756793907544064-n.webp" alt="Souf Academÿ Logo" class="w-11 h-11 rounded-xl object-cover shadow-md border border-slate-200 bg-white" />
+        <span>Souf <span class="text-amber-600">Academÿ</span></span>
       </a>
 
-      <nav class="hidden md:flex items-center gap-8 text-sm font-semibold text-white/90">
-        <a href="#programs" class="hover:text-amber-400 transition" data-ar="برامجنا" data-fr="Nos Programmes">برامجنا</a>
-        <a href="#about" class="hover:text-amber-400 transition" data-ar="عن الأكاديمية" data-fr="À Propos">عن الأكاديمية</a>
-        <a href="#contact" class="hover:text-amber-400 transition" data-ar="تواصل معنا" data-fr="Contact">تواصل معنا</a>
+      <nav class="hidden md:flex items-center gap-8 text-sm font-semibold text-slate-700">
+        <a href="#programs" class="hover:text-amber-600 transition" data-ar="برامجنا" data-fr="Nos Programmes">برامجنا</a>
+        <a href="#about" class="hover:text-amber-600 transition" data-ar="عن الأكاديمية" data-fr="À Propos">عن الأكاديمية</a>
+        <a href="#contact" class="hover:text-amber-600 transition" data-ar="تواصل معنا" data-fr="Contact">تواصل معنا</a>
       </nav>
 
       <div class="flex items-center gap-3">
-        <button id="langToggle" onclick="toggleLang()" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs font-bold border border-white/20 transition">
+        <button id="langToggle" onclick="toggleLang()" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold border border-slate-200 transition">
           FR
         </button>
-        <a href="#contact" class="hidden sm:inline-flex px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-sm font-bold transition shadow-lg" data-ar="سجّل الآن" data-fr="S'inscrire">
+        <a href="#contact" class="hidden sm:inline-flex px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-sm font-bold transition shadow-md" data-ar="سجّل الآن" data-fr="S'inscrire">
           سجّل الآن
         </a>
       </div>
     </div>
   </header>
 
-  <!-- Hero Section -->
-  <section id="hero" class="relative pt-24 pb-16 md:pt-20 md:pb-0 md:min-h-screen flex flex-col md:items-center md:justify-center overflow-hidden bg-gradient-to-b from-slate-950 via-slate-900 to-slate-950">
+  <!-- Hero Section: Seamless Light Theme with Edge-Faded Video -->
+  <section id="hero" class="relative pt-20 pb-16 md:pb-20 md:min-h-screen flex flex-col justify-center overflow-hidden" style="background-color: var(--hero-bg);">
 
-    <!-- Video Container: Card 16:9 on Mobile / Fullscreen Background on Desktop -->
-    <div class="px-4 md:px-0 md:absolute md:inset-0 md:w-full md:h-full md:z-0 mb-8 md:mb-0">
-      <div class="relative w-full aspect-video md:aspect-auto md:h-full rounded-2xl md:rounded-none overflow-hidden shadow-2xl md:shadow-none border border-white/15 md:border-none">
-        <video class="w-full h-full object-cover" autoplay loop muted playsinline>
+    <!-- Video Container: Edge-to-edge seamless fade on Mobile & Desktop -->
+    <div class="relative w-full md:absolute md:inset-0 md:z-0 mb-4 md:mb-0">
+      <div class="relative w-full aspect-video md:aspect-auto md:h-full overflow-hidden">
+        <video class="w-full h-full object-cover seamless-video" autoplay loop muted playsinline>
           <source src="https://res.cloudinary.com/qkwayoid/video/upload/v1797689306/gemini_generated_video_7a7301a1.mp4" type="video/mp4" />
         </video>
-        <!-- Subtle vignette only on desktop for text readability -->
-        <div class="hidden md:block absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-black/40"></div>
+        <!-- Soft radial blend on Desktop so text sits cleanly over light wash -->
+        <div class="hidden md:block absolute inset-0 bg-gradient-to-t from-[#eef2f6]/90 via-[#eef2f6]/35 to-[#eef2f6]/75"></div>
+        <!-- Soft top/bottom fade on Mobile to dissolve directly into hero background -->
+        <div class="md:hidden absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#eef2f6] to-transparent"></div>
+        <div class="md:hidden absolute inset-x-0 top-0 h-10 bg-gradient-to-b from-[#eef2f6] to-transparent"></div>
       </div>
     </div>
 
     <!-- Hero Content -->
-    <div class="relative z-20 max-w-5xl mx-auto px-4 sm:px-6 text-center text-white">
-      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass text-xs sm:text-sm font-semibold mb-5">
-        <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+    <div class="relative z-20 max-w-5xl mx-auto px-4 sm:px-6 text-center text-slate-900">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-light text-xs sm:text-sm font-bold text-slate-800 mb-5 shadow-sm">
+        <span class="w-2 h-2 rounded-full bg-amber-500"></span>
         <span id="heroBadge" data-ar="التكوين المهني • اللغات • الدروس الخصوصية" data-fr="Formation Pro • Langues • Cours de Soutien">
           التكوين المهني • اللغات • الدروس الخصوصية
         </span>
       </div>
 
-      <h1 id="heroTitle" class="fade-slide text-3xl sm:text-5xl md:text-6xl font-black leading-tight drop-shadow-lg mb-4" data-ar="ابنِ مستقبلك المهني بثقة مع Souf Academÿ" data-fr="Construisez votre avenir professionnel avec Souf Academÿ">
-        ابنِ مستقبلك المهني بثقة مع <span class="text-amber-400">Souf Academÿ</span>
+      <h1 id="heroTitle" class="fade-slide text-3xl sm:text-5xl md:text-6xl font-black leading-tight text-slate-900 mb-4" data-ar="ابنِ مستقبلك المهني بثقة مع Souf Academÿ" data-fr="Construisez votre avenir professionnel avec Souf Academÿ">
+        ابنِ مستقبلك المهني بثقة مع <span class="text-amber-600">Souf Academÿ</span>
       </h1>
 
-      <p id="heroDesc" class="fade-slide max-w-2xl mx-auto text-sm sm:text-lg text-white/90 leading-relaxed mb-7 drop-shadow" data-ar="برامج تكوين مهني معتمدة، دورات لغات عملية، ودروس دعم لجميع الأطوار بإشراف أساتذة ذوي خبرة." data-fr="Formations professionnelles certifiées, cours de langues pratiques et soutien scolaire pour tous les niveaux.">
+      <p id="heroDesc" class="fade-slide max-w-2xl mx-auto text-sm sm:text-lg text-slate-700 font-medium leading-relaxed mb-7" data-ar="برامج تكوين مهني معتمدة، دورات لغات عملية، ودروس دعم لجميع الأطوار بإشراف أساتذة ذوي خبرة." data-fr="Formations professionnelles certifiées, cours de langues pratiques et soutien scolaire pour tous les niveaux.">
         برامج تكوين مهني معتمدة، دورات لغات عملية، ودروس دعم لجميع الأطوار بإشراف أساتذة ذوي خبرة.
       </p>
 
       <!-- Slider Indicators -->
       <div class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 mb-7">
-        <button onclick="setSlide(0)" class="slide-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-amber-500 text-slate-950 shadow-lg" data-ar="التكوين المهني" data-fr="Formation Pro">التكوين المهني</button>
-        <button onclick="setSlide(1)" class="slide-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition glass text-white hover:bg-white/25" data-ar="تعليم اللغات" data-fr="Langues">تعليم اللغات</button>
-        <button onclick="setSlide(2)" class="slide-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition glass text-white hover:bg-white/25" data-ar="الدروس الخصوصية" data-fr="Soutien Scolaire">الدروس الخصوصية</button>
+        <button onclick="setSlide(0)" class="slide-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-amber-500 text-white shadow-md" data-ar="التكوين المهني" data-fr="Formation Pro">التكوين المهني</button>
+        <button onclick="setSlide(1)" class="slide-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition glass-light text-slate-800 hover:bg-white" data-ar="تعليم اللغات" data-fr="Langues">تعليم اللغات</button>
+        <button onclick="setSlide(2)" class="slide-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition glass-light text-slate-800 hover:bg-white" data-ar="الدروس الخصوصية" data-fr="Soutien Scolaire">الدروس الخصوصية</button>
       </div>
 
       <div class="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
-        <a href="https://wa.me/213671727425" target="_blank" class="w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-green-600 hover:bg-green-500 text-white font-bold shadow-xl transition flex items-center justify-center gap-2">
+        <a href="https://wa.me/213671727425" target="_blank" class="w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-green-600 hover:bg-green-700 text-white font-bold shadow-lg transition flex items-center justify-center gap-2">
           <span>واتساب: 0671727425</span>
         </a>
-        <a href="https://wa.me/213671727429" target="_blank" class="w-full sm:w-auto px-8 py-3.5 rounded-2xl glass hover:bg-white/25 text-white font-bold shadow-xl transition flex items-center justify-center gap-2">
+        <a href="https://wa.me/213671727429" target="_blank" class="w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-white hover:bg-slate-50 text-slate-900 border border-slate-300 font-bold shadow-sm transition flex items-center justify-center gap-2">
           <span>واتساب: 0671727429</span>
         </a>
       </div>
@@ -170,9 +181,11 @@
     <div class="hidden md:block absolute inset-0 bg-slate-950/70"></div>
 
     <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-white">
-      <!-- Image Card shown beautifully on Mobile -->
-      <div class="md:hidden mb-8 rounded-2xl overflow-hidden shadow-2xl border border-white/15">
+      <!-- Image Card shown seamlessly on Mobile -->
+      <div class="md:hidden mb-8 -mx-4 relative overflow-hidden">
         <img src="https://i.ibb.co/b5Byqcvp/webp.webp" alt="Souf Academÿ Building" class="w-full h-auto object-cover" />
+        <div class="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-slate-950 to-transparent"></div>
+        <div class="absolute inset-x-0 top-0 h-12 bg-gradient-to-b from-slate-950 to-transparent"></div>
       </div>
 
       <div class="max-w-3xl mb-12">
@@ -247,20 +260,20 @@
 
     const slides = [
       {
-        arTitle: 'ابنِ مستقبلك المهني بثقة مع <span class="text-amber-400">Souf Academÿ</span>',
-        frTitle: 'Construisez votre avenir professionnel avec <span class="text-amber-400">Souf Academÿ</span>',
+        arTitle: 'ابنِ مستقبلك المهني بثقة مع <span class="text-amber-600">Souf Academÿ</span>',
+        frTitle: 'Construisez votre avenir professionnel avec <span class="text-amber-600">Souf Academÿ</span>',
         arDesc: 'برامج تكوين مهني معتمدة، دورات لغات عملية، ودروس دعم لجميع الأطوار بإشراف أساتذة ذوي خبرة.',
         frDesc: 'Formations professionnelles certifiées, cours de langues pratiques et soutien scolaire pour tous les niveaux.'
       },
       {
-        arTitle: 'أتقن اللغات الحية بطلاقة مع <span class="text-amber-400">برامج تفاعلية</span>',
-        frTitle: 'Maîtrisez les langues vivantes avec nos <span class="text-amber-400">cours interactifs</span>',
+        arTitle: 'أتقن اللغات الحية بطلاقة مع <span class="text-amber-600">برامج تفاعلية</span>',
+        frTitle: 'Maîtrisez les langues vivantes avec nos <span class="text-amber-600">cours interactifs</span>',
         arDesc: 'منهجية حديثة تركز على المحادثة والثقة بالنفس في اللغة الفرنسية والإنجليزية لمختلف المستويات.',
         frDesc: 'Une méthode moderne axée sur la conversation et la confiance en français et en anglais.'
       },
       {
-        arTitle: 'تفوق في دراستك مع <span class="text-amber-400">الدروس الخصوصية</span>',
-        frTitle: 'Réussissez vos examens grâce au <span class="text-amber-400">soutien scolaire</span>',
+        arTitle: 'تفوق في دراستك مع <span class="text-amber-600">الدروس الخصوصية</span>',
+        frTitle: 'Réussissez vos examens grâce au <span class="text-amber-600">soutien scolaire</span>',
         arDesc: 'أفواج مصغرة ومتابعة دقيقة طوال السنة الدراسية لضمان أفضل النتائج في الامتحانات الرسمية.',
         frDesc: 'Groupes réduits et suivi rigoureux tout au long de l’année pour garantir les meilleurs résultats.'
       }
@@ -277,9 +290,9 @@
 
       document.querySelectorAll('.slide-btn').forEach((btn, i) => {
         if (i === index) {
-          btn.className = 'slide-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-amber-500 text-slate-950 shadow-lg';
+          btn.className = 'slide-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-amber-500 text-white shadow-md';
         } else {
-          btn.className = 'slide-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition glass text-white hover:bg-white/25';
+          btn.className = 'slide-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition glass-light text-slate-800 hover:bg-white';
         }
       });
     }
